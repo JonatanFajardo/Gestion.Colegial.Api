@@ -223,6 +223,8 @@ builder.Services.AddScoped<ICierresParcialRepository, CierresParcialRepository>(
 builder.Services.AddScoped<ICierreAnioRepository, CierreAnioRepository>();
 builder.Services.AddScoped<ITemariosRepository, TemariosRepository>();
 builder.Services.AddScoped<IEvaluacionesRepository, EvaluacionesRepository>();
+// Grupos y actividades
+builder.Services.AddScoped<IGruposActividadesRepository, GruposActividadesRepository>();
 // Repositorios Año Lectivo — Fases 2-5 (períodos, enfoque, secciones, ofertas)
 builder.Services.AddScoped<IPeriodoAnioRepository, PeriodoAnioRepository>();
 builder.Services.AddScoped<IEnfoqueAnioRepository, EnfoqueAnioRepository>();
@@ -357,6 +359,7 @@ builder.Services.AddScoped<ICierresParcialService, CierresParcialService>();
 builder.Services.AddScoped<ICierreAnioService, CierreAnioService>();
 builder.Services.AddScoped<ITemariosService, TemariosService>();
 builder.Services.AddScoped<IEvaluacionesService, EvaluacionesService>();
+builder.Services.AddScoped<IGruposActividadesService, GruposActividadesService>();
 // Servicios Año Lectivo — Fases 2-5 (períodos, enfoque, secciones, ofertas)
 builder.Services.AddScoped<IPeriodoAnioService, PeriodoAnioService>();
 builder.Services.AddScoped<IEnfoqueAnioService, EnfoqueAnioService>();
