@@ -9,12 +9,13 @@ namespace Gestion.Colegial.DataAccess.Repositories
 {
     public class NotificacionRepository : RepositoryBase, INotificacionRepository
     {
-        public async Task<Answer> ListByUsuario(int usuId, bool soloNoLeidas)
+        public async Task<Answer> ListByUsuario(int usuId, bool soloNoLeidas, bool incluirSilenciados = false)
         {
             const string sql = "app.PR_tbNotificaciones_ListByUsuario";
             SqlParameter[] parameters = {
                 new SqlParameter { ParameterName = "@Usu_Id",       DbType = DbType.Int32,   Value = usuId },
-                new SqlParameter { ParameterName = "@SoloNoLeidas", DbType = DbType.Boolean, Value = soloNoLeidas }
+                new SqlParameter { ParameterName = "@SoloNoLeidas", DbType = DbType.Boolean, Value = soloNoLeidas },
+                new SqlParameter { ParameterName = "@IncluirSilenciados", DbType = DbType.Boolean, Value = incluirSilenciados }
             };
             return await SearchAll<PR_tbNotificaciones_ListResult>(sql, parameters);
         }

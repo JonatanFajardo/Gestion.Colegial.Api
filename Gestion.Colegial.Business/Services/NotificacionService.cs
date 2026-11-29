@@ -16,9 +16,9 @@ namespace Gestion.Colegial.Business.Services
             _repository = repository;
         }
 
-        public async Task<Answer> ListByUsuario(int usuId, bool soloNoLeidas)
+        public async Task<Answer> ListByUsuario(int usuId, bool soloNoLeidas, bool incluirSilenciados = false)
         {
-            Answer answer = await _repository.ListByUsuario(usuId, soloNoLeidas);
+            Answer answer = await _repository.ListByUsuario(usuId, soloNoLeidas, incluirSilenciados);
             try
             {
                 if (answer.Access)

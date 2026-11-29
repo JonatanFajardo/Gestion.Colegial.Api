@@ -18,6 +18,10 @@ namespace Gestion.Colegial.Entities.Entities
         public int? Anu_CunId { get; set; }
         public int? Anu_SecId { get; set; }
         public string PublicoTexto { get; set; }
+        public string Anu_Tipo { get; set; }
+        public string TipoNombre { get; set; }
+        public bool Anu_EsUrgente { get; set; }
+        public bool Silenciado { get; set; }
     }
 
     public class CentroAnunciosInsertResult

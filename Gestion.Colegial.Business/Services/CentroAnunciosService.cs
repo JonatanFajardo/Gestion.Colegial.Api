@@ -21,7 +21,7 @@ namespace Gestion.Colegial.Business.Services
 
         public Task<Answer> List() => Wrap(_r.List());
         public async Task<Answer> Insert(string Anu_Titulo, string Anu_Contenido, DateTime? Anu_FechaExpiracion, int UsuarioRegistra,
-            string Anu_Publico, int? Anu_NivId, int? Anu_CunId, int? Anu_SecId)
+            string Anu_Publico, int? Anu_NivId, int? Anu_CunId, int? Anu_SecId, string Anu_Tipo = "general", bool Anu_EsUrgente = false)
         {
             Anu_Publico = (Anu_Publico ?? "personal").Trim().ToLowerInvariant();
             if (Anu_Publico != "todos" && Anu_Publico != "personal" && Anu_Publico != "familias")
@@ -29,14 +29,14 @@ namespace Gestion.Colegial.Business.Services
             if (Anu_Publico != "familias") { Anu_NivId = null; Anu_CunId = null; Anu_SecId = null; }
             else if ((Anu_SecId.HasValue && !Anu_CunId.HasValue) || (Anu_CunId.HasValue && !Anu_NivId.HasValue))
                 return new Answer { Access = true, Message = "Elija el público en orden: nivel, grado y sección." };
-            return await Wrap(_r.Insert(Anu_Titulo, Anu_Contenido, Anu_FechaExpiracion, UsuarioRegistra, Anu_Publico, Anu_NivId, Anu_CunId, Anu_SecId), MessageShow.SuccessSave);
+            return await Wrap(_r.Insert(Anu_Titulo, Anu_Contenido, Anu_FechaExpiracion, UsuarioRegistra, Anu_Publico, Anu_NivId, Anu_CunId, Anu_SecId, (Anu_Tipo ?? "general").Trim().ToLowerInvariant(), Anu_EsUrgente), MessageShow.SuccessSave);
         }
 
         public Task<Answer> Opciones(string tipo, int? padre)
             => Wrap(_r.Opciones(tipo, padre));
 
-        public Task<Answer> ParaFamilia(int usuId)
-            => Wrap(_r.ParaFamilia(usuId));
+        public Task<Answer> ParaFamilia(int usuId, bool incluirSilenciados = false)
+            => Wrap(_r.ParaFamilia(usuId, incluirSilenciados));
         public Task<Answer> Delete(int Anu_Id, int UsuarioModifica)
             => Wrap(_r.Delete(Anu_Id, UsuarioModifica), MessageShow.SuccessDelete);
     }

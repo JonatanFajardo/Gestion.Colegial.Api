@@ -102,7 +102,7 @@ namespace Gestion.Colegial.Business.Services
             return await _calendario.ParaAlumno(aluId, desde, hasta);
         }
 
-        public async Task<Answer> Anuncios(int usuId) => await _anuncios.ParaFamilia(usuId);
+        public async Task<Answer> Anuncios(int usuId, bool incluirSilenciados = false) => await _anuncios.ParaFamilia(usuId, incluirSilenciados);
 
         public async Task<Answer> Solicitudes(int usuId, int? aluId) => Revisar(await _repository.Solicitudes(usuId, aluId));
 

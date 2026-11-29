@@ -376,6 +376,9 @@ builder.Services.AddScoped<ICuentaCobrarService, CuentaCobrarService>();
 builder.Services.AddScoped<IPagoService, PagoService>();
 builder.Services.AddScoped<ICajaCorreccionesService, CajaCorreccionesService>();
 //builder.Services.AddScoped<IReporteFinancieroService, ReporteFinancieroService>();
+// Preferencias de avisos
+builder.Services.AddScoped<IPreferenciasAvisosRepository, PreferenciasAvisosRepository>();
+builder.Services.AddScoped<IPreferenciasAvisosService, PreferenciasAvisosService>();
 
 var app = builder.Build();
 

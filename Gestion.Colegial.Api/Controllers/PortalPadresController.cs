@@ -76,8 +76,8 @@ namespace Gestion.Colegial.Api.Controllers
 
         [HttpGet("AnunciosAsync")]
         [RequierePantalla(Portal)]
-        public async Task<IActionResult> Anuncios(int? usuId) =>
-            Ok(usuId is > 0 ? Lista(await _service.Anuncios(usuId.Value)) : Array.Empty<object>());
+        public async Task<IActionResult> Anuncios(int? usuId, bool incluirSilenciados = false) =>
+            Ok(usuId is > 0 ? Lista(await _service.Anuncios(usuId.Value, incluirSilenciados)) : Array.Empty<object>());
 
         [HttpGet("SolicitudesAsync")]
         [RequierePantalla(Portal)]
