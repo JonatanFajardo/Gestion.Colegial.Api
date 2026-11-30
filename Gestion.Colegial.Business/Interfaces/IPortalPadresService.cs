@@ -11,6 +11,7 @@ namespace Gestion.Colegial.Business.Interfaces
         Task<Answer> Notas(int usuId, int aluId, int? anio);
         Task<Answer> Asistencia(int usuId, int aluId, int? anio);
         Task<Answer> Cuenta(int usuId, int aluId, int? anio);
+        Task<Answer> Horario(int usuId, int aluId);
         Task<Answer> Calendario(int usuId, int aluId, DateTime desde, DateTime hasta);
         Task<Answer> Anuncios(int usuId);
         Task<Answer> Solicitudes(int usuId, int? aluId);

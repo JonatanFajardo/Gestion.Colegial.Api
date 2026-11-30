@@ -300,6 +300,8 @@ builder.Services.AddScoped<ITareasService, TareasService>();
 builder.Services.AddScoped<IEntregasTareaService, EntregasTareaService>();
 builder.Services.AddScoped<IMisAlumnosService, MisAlumnosService>();
 builder.Services.AddScoped<IMapaAulasService, MapaAulasService>();
+// Elementos fijos del horario
+builder.Services.AddScoped<IHorarioElementosRepository, HorarioElementosRepository>();
 // Servicios Fase 1 (Infraestructura compartida)
 builder.Services.AddScoped<INotificacionService, NotificacionService>();
 builder.Services.AddScoped<IBuscadorService, BuscadorService>();
@@ -375,6 +377,8 @@ builder.Services.AddScoped<IEstadoPagoService, EstadoPagoService>();
 builder.Services.AddScoped<ICuentaCobrarService, CuentaCobrarService>();
 builder.Services.AddScoped<IPagoService, PagoService>();
 builder.Services.AddScoped<ICajaCorreccionesService, CajaCorreccionesService>();
+// Elementos fijos del horario
+builder.Services.AddScoped<IHorarioElementosService, HorarioElementosService>();
 //builder.Services.AddScoped<IReporteFinancieroService, ReporteFinancieroService>();
 
 var app = builder.Build();
