@@ -89,6 +89,13 @@ namespace Gestion.Colegial.Business.Services
 
         public async Task<Answer> Asistencia(int usuId, int aluId, int? anio) => Revisar(await _repository.Asistencia(usuId, aluId, anio));
 
+        /// <summary>Horario semanal del hijo; el procedimiento también revisa que sea hijo del encargado.</summary>
+        public async Task<Answer> Horario(int usuId, int aluId)
+        {
+            if (!await PuedeVer(usuId, aluId)) return Rechazo("No puede ver este alumno.");
+            return Revisar(await _repository.Horario(usuId, aluId));
+        }
+
         public async Task<Answer> Cuenta(int usuId, int aluId, int? anio)
         {
             if (!await PuedeVer(usuId, aluId)) return Rechazo("No puede ver este alumno.");

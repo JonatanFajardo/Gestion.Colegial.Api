@@ -43,6 +43,9 @@ namespace Gestion.Colegial.DataAccess.Repositories
         public async Task<Answer> Asistencia(int usuId, int aluId, int? anio) =>
             await Read<PR_Portal_AsistenciaResult>("app.PR_Portal_Asistencia", new[] { Entero("@Usu_Id", usuId), Entero("@Alu_Id", aluId), Entero("@Anio", anio) });
 
+        public async Task<Answer> Horario(int usuId, int aluId) =>
+            await Read<PR_Portal_HorarioResult>("app.PR_Portal_Horario", new[] { Entero("@Usu_Id", usuId), Entero("@Alu_Id", aluId) });
+
         public async Task<Answer> Solicitudes(int usuId, int? aluId) =>
             await Read<PR_Portal_SolicitudesResult>("app.PR_Portal_Solicitudes", new[] { Entero("@Usu_Id", usuId), Entero("@Alu_Id", aluId) });
 

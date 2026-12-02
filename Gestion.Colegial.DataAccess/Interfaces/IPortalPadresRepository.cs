@@ -11,6 +11,7 @@ namespace Gestion.Colegial.DataAccess.Interfaces
         Task<Answer> PuedeVer(int usuId, int aluId);
         Task<Answer> Notas(int usuId, int aluId, int? anio);
         Task<Answer> Asistencia(int usuId, int aluId, int? anio);
+        Task<Answer> Horario(int usuId, int aluId);
         Task<Answer> Solicitudes(int usuId, int? aluId);
         Task<Answer> SolicitudCrear(PortalSolicitudCrearDTO obj);
         Task<Answer> SolicitudRetirar(PortalSolicitudRetirarDTO obj);
