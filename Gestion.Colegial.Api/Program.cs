@@ -390,6 +390,9 @@ builder.Services.AddScoped<IPreferenciasAvisosRepository, PreferenciasAvisosRepo
 builder.Services.AddScoped<IPreferenciasAvisosService, PreferenciasAvisosService>();
 // Gastos, depósitos al banco y presupuesto
 builder.Services.AddScoped<IEgresosService, EgresosService>();
+// Requisitos de graduación por carrera (script 096)
+builder.Services.AddScoped<IRequisitosGraduacionRepository, RequisitosGraduacionRepository>();
+builder.Services.AddScoped<IRequisitosGraduacionService, RequisitosGraduacionService>();
 
 var app = builder.Build();
 
