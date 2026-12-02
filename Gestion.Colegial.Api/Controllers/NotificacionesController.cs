@@ -19,9 +19,9 @@ namespace Gestion.Colegial.Api.Controllers
         }
 
         [HttpGet("ListAsync")]
-        public async Task<IActionResult> List(int usuId, bool soloNoLeidas = false)
+        public async Task<IActionResult> List(int usuId, bool soloNoLeidas = false, bool incluirSilenciados = false)
         {
-            Answer answer = await _service.ListByUsuario(usuId, soloNoLeidas);
+            Answer answer = await _service.ListByUsuario(usuId, soloNoLeidas, incluirSilenciados);
             return Ok(answer.Data);
         }
 

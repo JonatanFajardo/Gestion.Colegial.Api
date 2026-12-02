@@ -223,6 +223,8 @@ builder.Services.AddScoped<ICierresParcialRepository, CierresParcialRepository>(
 builder.Services.AddScoped<ICierreAnioRepository, CierreAnioRepository>();
 builder.Services.AddScoped<ITemariosRepository, TemariosRepository>();
 builder.Services.AddScoped<IEvaluacionesRepository, EvaluacionesRepository>();
+// Grupos y actividades
+builder.Services.AddScoped<IGruposActividadesRepository, GruposActividadesRepository>();
 // Repositorios Año Lectivo — Fases 2-5 (períodos, enfoque, secciones, ofertas)
 builder.Services.AddScoped<IPeriodoAnioRepository, PeriodoAnioRepository>();
 builder.Services.AddScoped<IEnfoqueAnioRepository, EnfoqueAnioRepository>();
@@ -242,6 +244,10 @@ builder.Services.AddScoped<ICuentaCobrarRepository, CuentaCobrarRepository>();
 builder.Services.AddScoped<IPagoRepository, PagoRepository>();
 builder.Services.AddScoped<ICajaCorreccionesRepository, CajaCorreccionesRepository>();
 //builder.Services.AddScoped<IReporteFinancieroRepository, ReporteFinancieroRepository>();
+// Gastos, depósitos al banco y presupuesto
+builder.Services.AddScoped<IEgresosRepository, EgresosRepository>();
+// Biblioteca
+builder.Services.AddScoped<IBibliotecaRepository, BibliotecaRepository>();
 
 // Services
 builder.Services.AddTransient<ApiBaseController>();
@@ -300,6 +306,8 @@ builder.Services.AddScoped<ITareasService, TareasService>();
 builder.Services.AddScoped<IEntregasTareaService, EntregasTareaService>();
 builder.Services.AddScoped<IMisAlumnosService, MisAlumnosService>();
 builder.Services.AddScoped<IMapaAulasService, MapaAulasService>();
+// Elementos fijos del horario
+builder.Services.AddScoped<IHorarioElementosRepository, HorarioElementosRepository>();
 // Servicios Fase 1 (Infraestructura compartida)
 builder.Services.AddScoped<INotificacionService, NotificacionService>();
 builder.Services.AddScoped<IBuscadorService, BuscadorService>();
@@ -357,6 +365,7 @@ builder.Services.AddScoped<ICierresParcialService, CierresParcialService>();
 builder.Services.AddScoped<ICierreAnioService, CierreAnioService>();
 builder.Services.AddScoped<ITemariosService, TemariosService>();
 builder.Services.AddScoped<IEvaluacionesService, EvaluacionesService>();
+builder.Services.AddScoped<IGruposActividadesService, GruposActividadesService>();
 // Servicios Año Lectivo — Fases 2-5 (períodos, enfoque, secciones, ofertas)
 builder.Services.AddScoped<IPeriodoAnioService, PeriodoAnioService>();
 builder.Services.AddScoped<IEnfoqueAnioService, EnfoqueAnioService>();
@@ -375,7 +384,19 @@ builder.Services.AddScoped<IEstadoPagoService, EstadoPagoService>();
 builder.Services.AddScoped<ICuentaCobrarService, CuentaCobrarService>();
 builder.Services.AddScoped<IPagoService, PagoService>();
 builder.Services.AddScoped<ICajaCorreccionesService, CajaCorreccionesService>();
+// Elementos fijos del horario
+builder.Services.AddScoped<IHorarioElementosService, HorarioElementosService>();
 //builder.Services.AddScoped<IReporteFinancieroService, ReporteFinancieroService>();
+// Preferencias de avisos
+builder.Services.AddScoped<IPreferenciasAvisosRepository, PreferenciasAvisosRepository>();
+builder.Services.AddScoped<IPreferenciasAvisosService, PreferenciasAvisosService>();
+// Gastos, depósitos al banco y presupuesto
+builder.Services.AddScoped<IEgresosService, EgresosService>();
+// Requisitos de graduación por carrera (script 096)
+builder.Services.AddScoped<IRequisitosGraduacionRepository, RequisitosGraduacionRepository>();
+builder.Services.AddScoped<IRequisitosGraduacionService, RequisitosGraduacionService>();
+// Biblioteca
+builder.Services.AddScoped<IBibliotecaService, BibliotecaService>();
 
 var app = builder.Build();
 

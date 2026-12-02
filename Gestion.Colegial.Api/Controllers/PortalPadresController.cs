@@ -64,6 +64,11 @@ namespace Gestion.Colegial.Api.Controllers
         public async Task<IActionResult> Asistencia(int aluId, int? anio, int? usuId) =>
             Ok(usuId is > 0 ? Lista(await _service.Asistencia(usuId.Value, aluId, anio)) : Array.Empty<object>());
 
+        [HttpGet("HorarioAsync")]
+        [RequierePantalla(Portal)]
+        public async Task<IActionResult> Horario(int aluId, int? usuId) =>
+            Ok(usuId is > 0 ? Lista(await _service.Horario(usuId.Value, aluId)) : Array.Empty<object>());
+
         [HttpGet("CuentaAsync")]
         [RequierePantalla(Portal)]
         public async Task<IActionResult> Cuenta(int aluId, int? anio, int? usuId) =>
@@ -76,8 +81,8 @@ namespace Gestion.Colegial.Api.Controllers
 
         [HttpGet("AnunciosAsync")]
         [RequierePantalla(Portal)]
-        public async Task<IActionResult> Anuncios(int? usuId) =>
-            Ok(usuId is > 0 ? Lista(await _service.Anuncios(usuId.Value)) : Array.Empty<object>());
+        public async Task<IActionResult> Anuncios(int? usuId, bool incluirSilenciados = false) =>
+            Ok(usuId is > 0 ? Lista(await _service.Anuncios(usuId.Value, incluirSilenciados)) : Array.Empty<object>());
 
         [HttpGet("SolicitudesAsync")]
         [RequierePantalla(Portal)]

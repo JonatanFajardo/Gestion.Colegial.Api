@@ -18,7 +18,7 @@ namespace Gestion.Colegial.DataAccess.Repositories
         }
 
         public async Task<Answer> Insert(string Anu_Titulo, string Anu_Contenido, DateTime? Anu_FechaExpiracion, int UsuarioRegistra,
-            string Anu_Publico, int? Anu_NivId, int? Anu_CunId, int? Anu_SecId)
+            string Anu_Publico, int? Anu_NivId, int? Anu_CunId, int? Anu_SecId, string Anu_Tipo = "general", bool Anu_EsUrgente = false)
         {
             const string sql = "app.PR_CentroAnuncios_Insert";
             SqlParameter[] parameters =
@@ -31,6 +31,8 @@ namespace Gestion.Colegial.DataAccess.Repositories
                 new SqlParameter { ParameterName = "@Anu_NivId",            DbType = DbType.Int32,      Value = (object)Anu_NivId ?? DBNull.Value },
                 new SqlParameter { ParameterName = "@Anu_CunId",            DbType = DbType.Int32,      Value = (object)Anu_CunId ?? DBNull.Value },
                 new SqlParameter { ParameterName = "@Anu_SecId",            DbType = DbType.Int32,      Value = (object)Anu_SecId ?? DBNull.Value },
+                new SqlParameter { ParameterName = "@Anu_Tipo",             DbType = DbType.AnsiString, Value = Anu_Tipo ?? "general" },
+                new SqlParameter { ParameterName = "@Anu_EsUrgente",        DbType = DbType.Boolean,    Value = Anu_EsUrgente },
             };
             return await Search<CentroAnunciosInsertResult>(sql, parameters);
         }
@@ -47,12 +49,13 @@ namespace Gestion.Colegial.DataAccess.Repositories
         }
 
         // Solo lo dirigido a familias que aplique a algún hijo del encargado de este usuario
-        public async Task<Answer> ParaFamilia(int usuId)
+        public async Task<Answer> ParaFamilia(int usuId, bool incluirSilenciados = false)
         {
             const string sql = "app.PR_Portal_Anuncios";
             SqlParameter[] parameters =
             {
                 new SqlParameter { ParameterName = "@Usu_Id", DbType = DbType.Int32, Value = usuId },
+                new SqlParameter { ParameterName = "@IncluirSilenciados", DbType = DbType.Boolean, Value = incluirSilenciados },
             };
             return await SearchAll<CentroAnunciosResult>(sql, parameters);
         }

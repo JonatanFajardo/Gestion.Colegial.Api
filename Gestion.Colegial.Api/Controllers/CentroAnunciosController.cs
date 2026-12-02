@@ -28,7 +28,7 @@ namespace Gestion.Colegial.Api.Controllers
         public async Task<IActionResult> Create([FromBody] CentroAnunciosRequest request)
         {
             Answer answer = await _service.Insert(request.Anu_Titulo, request.Anu_Contenido, request.Anu_FechaExpiracion, request.UsuarioRegistra,
-                request.Anu_Publico, request.Anu_NivId, request.Anu_CunId, request.Anu_SecId);
+                request.Anu_Publico, request.Anu_NivId, request.Anu_CunId, request.Anu_SecId, request.Anu_Tipo, request.Anu_EsUrgente);
             return Ok(answer);
         }
 
@@ -59,6 +59,8 @@ namespace Gestion.Colegial.Api.Controllers
         public int? Anu_NivId { get; set; }
         public int? Anu_CunId { get; set; }
         public int? Anu_SecId { get; set; }
+        public string Anu_Tipo { get; set; } = "general";
+        public bool Anu_EsUrgente { get; set; }
     }
 
     public class CentroAnunciosDeleteRequest
