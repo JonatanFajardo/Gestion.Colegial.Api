@@ -246,6 +246,8 @@ builder.Services.AddScoped<ICajaCorreccionesRepository, CajaCorreccionesReposito
 //builder.Services.AddScoped<IReporteFinancieroRepository, ReporteFinancieroRepository>();
 // Gastos, depósitos al banco y presupuesto
 builder.Services.AddScoped<IEgresosRepository, EgresosRepository>();
+// Biblioteca
+builder.Services.AddScoped<IBibliotecaRepository, BibliotecaRepository>();
 
 // Services
 builder.Services.AddTransient<ApiBaseController>();
@@ -393,6 +395,8 @@ builder.Services.AddScoped<IEgresosService, EgresosService>();
 // Requisitos de graduación por carrera (script 096)
 builder.Services.AddScoped<IRequisitosGraduacionRepository, RequisitosGraduacionRepository>();
 builder.Services.AddScoped<IRequisitosGraduacionService, RequisitosGraduacionService>();
+// Biblioteca
+builder.Services.AddScoped<IBibliotecaService, BibliotecaService>();
 
 var app = builder.Build();
 
