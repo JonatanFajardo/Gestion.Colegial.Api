@@ -376,6 +376,9 @@ builder.Services.AddScoped<ICuentaCobrarService, CuentaCobrarService>();
 builder.Services.AddScoped<IPagoService, PagoService>();
 builder.Services.AddScoped<ICajaCorreccionesService, CajaCorreccionesService>();
 //builder.Services.AddScoped<IReporteFinancieroService, ReporteFinancieroService>();
+// Requisitos de graduación por carrera (script 096)
+builder.Services.AddScoped<IRequisitosGraduacionRepository, RequisitosGraduacionRepository>();
+builder.Services.AddScoped<IRequisitosGraduacionService, RequisitosGraduacionService>();
 
 var app = builder.Build();
 
