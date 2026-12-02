@@ -244,6 +244,8 @@ builder.Services.AddScoped<ICuentaCobrarRepository, CuentaCobrarRepository>();
 builder.Services.AddScoped<IPagoRepository, PagoRepository>();
 builder.Services.AddScoped<ICajaCorreccionesRepository, CajaCorreccionesRepository>();
 //builder.Services.AddScoped<IReporteFinancieroRepository, ReporteFinancieroRepository>();
+// Gastos, depósitos al banco y presupuesto
+builder.Services.AddScoped<IEgresosRepository, EgresosRepository>();
 
 // Services
 builder.Services.AddTransient<ApiBaseController>();
@@ -386,6 +388,8 @@ builder.Services.AddScoped<IHorarioElementosService, HorarioElementosService>();
 // Preferencias de avisos
 builder.Services.AddScoped<IPreferenciasAvisosRepository, PreferenciasAvisosRepository>();
 builder.Services.AddScoped<IPreferenciasAvisosService, PreferenciasAvisosService>();
+// Gastos, depósitos al banco y presupuesto
+builder.Services.AddScoped<IEgresosService, EgresosService>();
 
 var app = builder.Build();
 
