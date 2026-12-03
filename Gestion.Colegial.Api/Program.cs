@@ -407,6 +407,9 @@ builder.Services.AddScoped<ICartasPadresRepository, CartasPadresRepository>();
 builder.Services.AddScoped<ICartasPadresService, CartasPadresService>();
 // Encuestas del portal
 builder.Services.AddScoped<IEncuestasService, EncuestasService>();
+// Comentarios del docente en el boletín (script 102)
+builder.Services.AddScoped<IComentariosBoletinRepository, ComentariosBoletinRepository>();
+builder.Services.AddScoped<IComentariosBoletinService, ComentariosBoletinService>();
 
 var app = builder.Build();
 
