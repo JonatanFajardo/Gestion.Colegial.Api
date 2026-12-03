@@ -28,6 +28,7 @@ namespace Gestion.Colegial.Api.Controllers
         /// <summary>Alumnos activos con el estado de su ficha. Todos los filtros son opcionales.</summary>
         [HttpGet]
         [Route("DirectorioAsync")]
+        [RequierePantalla("Fichas de salud|Editar ficha de salud")]
         public async Task<IActionResult> Directorio(int? nivId = null, int? cunId = null, int? secId = null, string? texto = null,
                                                     bool soloSinFicha = false, bool soloConAlerta = false)
         {
@@ -38,6 +39,7 @@ namespace Gestion.Colegial.Api.Controllers
         /// <summary>El alumno y su ficha (campos de la ficha en null si no tiene). Vacío si el alumno no existe.</summary>
         [HttpGet]
         [Route("FindAsync")]
+        [RequierePantalla("Fichas de salud|Editar ficha de salud")]
         public async Task<IActionResult> Find(int value)
         {
             Answer answer = await _service.Find(value);
@@ -47,11 +49,13 @@ namespace Gestion.Colegial.Api.Controllers
         /// <summary>Encargados del alumno con su teléfono, el principal primero.</summary>
         [HttpGet]
         [Route("ContactosAsync")]
+        [RequierePantalla("Fichas de salud|Editar ficha de salud|Listado de alumnos")]
         public async Task<IActionResult> Contactos(int value) => Ok((await _service.Contactos(value)).Data);
 
         /// <summary>Historial de cambios de la ficha (qué campos, quién y cuándo; sin valores).</summary>
         [HttpGet]
         [Route("BitacoraAsync")]
+        [RequierePantalla("Fichas de salud|Editar ficha de salud")]
         public async Task<IActionResult> Bitacora(int value) => Ok((await _service.Bitacora(value)).Data);
 
         /// <summary>
@@ -60,6 +64,7 @@ namespace Gestion.Colegial.Api.Controllers
         /// </summary>
         [HttpGet]
         [Route("AlertasSeccionAsync")]
+        [RequierePantalla("Pase de lista|Fichas de salud")]
         public async Task<IActionResult> AlertasSeccion(int horId, DateTime? fecha = null, int? usuarioId = null) =>
             Ok((await _service.AlertasSeccion(horId, fecha, usuarioId)).Data);
 
