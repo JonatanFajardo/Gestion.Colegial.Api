@@ -40,6 +40,14 @@ namespace Gestion.Colegial.DataAccess.Repositories
                 new[] { Entero("@Cun_Id", cunId), Entero("@Sec_Id", secId), Entero("@Mda_Id", mdaId), Entero("@Anio", anio),
                         Entero("@Dia_Id", diaId), Entero("@HoraInicio", horaInicio), Entero("@HoraFin", horaFin) });
 
+        public async Task<Answer> Afectadas(HorarioElementoGuardarDTO obj) =>
+            await Read<PR_tbHorarioElementos_AfectadaResult>("app.PR_tbHorarioElementos_Afectadas", new[]
+            {
+                Entero("@Ani_Id", obj.Ani_Id), Texto("@Hel_Dias", obj.Hel_Dias), Texto("@Hel_HoraInicio", obj.Hel_HoraInicio),
+                Texto("@Hel_HoraFin", obj.Hel_HoraFin), Texto("@Hel_Alcance", obj.Hel_Alcance), Entero("@Niv_Id", obj.Niv_Id),
+                Entero("@Sea_Id", obj.Sea_Id), Entero("@Mda_Id", obj.Mda_Id)
+            });
+
         public async Task<Answer> Guardar(HorarioElementoGuardarDTO obj) =>
             await Search<PR_tbHorarioElementos_EscrituraResult>("app.PR_tbHorarioElementos_Guardar", new[]
             {
@@ -49,7 +57,8 @@ namespace Gestion.Colegial.DataAccess.Repositories
                 Entero("@Sea_Id", obj.Sea_Id), Entero("@Mda_Id", obj.Mda_Id), Texto("@Hel_Color", obj.Hel_Color),
                 Texto("@Hel_Icono", obj.Hel_Icono),
                 new SqlParameter() { ParameterName = "@Hel_Activo", DbType = DbType.Boolean, Value = obj.Hel_Activo },
-                Entero("@Usuario", obj.Usuario)
+                Entero("@Usuario", obj.Usuario),
+                new SqlParameter() { ParameterName = "@ConfirmarClases", DbType = DbType.Boolean, Value = obj.ConfirmarClases }
             });
 
         public async Task<Answer> Eliminar(HorarioElementoEliminarDTO obj) =>

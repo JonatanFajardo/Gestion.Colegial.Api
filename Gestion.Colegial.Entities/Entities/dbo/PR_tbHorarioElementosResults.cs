@@ -54,6 +54,21 @@ namespace Gestion.Colegial.Entities.Entities
         public string Hel_HoraFin { get; set; }
     }
 
+    /// <summary>Clase del horario que quedaría encima de un elemento fijo (todavía sin guardar).</summary>
+    public class PR_tbHorarioElementos_AfectadaResult
+    {
+        public int Hor_Id { get; set; }
+        public string? Dia { get; set; }
+        public string? HoraInicio { get; set; }
+        public string? HoraFin { get; set; }
+        public string? Materia { get; set; }
+        public string? Docente { get; set; }
+        public string? Grado { get; set; }
+        public string? Seccion { get; set; }
+        public string? Turno { get; set; }
+        public int Total { get; set; }
+    }
+
     public class PR_tbHorarioElementos_EscrituraResult
     {
         public int Id { get; set; }

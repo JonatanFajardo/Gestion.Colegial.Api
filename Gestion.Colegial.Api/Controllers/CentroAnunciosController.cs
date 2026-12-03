@@ -1,5 +1,6 @@
 using Gestion.Colegial.Business.Interfaces;
 using Gestion.Colegial.Entities;
+using Gestion.Colegial.Entities.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Threading.Tasks;
@@ -10,6 +11,10 @@ namespace Gestion.Colegial.Api.Controllers
     [ApiController]
     [Route("api/v1/[controller]")]
     [DatoDelServidor(DatoUsuario.Usuario, "UsuarioRegistra", "UsuarioModifica")]
+    [DatoDelServidor(DatoUsuario.Empleado, "empId")]
+    [PermisoDelServidor("Editar grupos y actividades", "puedeEditar")]
+    [PermisoDelServidor("Gestionar miembros de grupos", "puedeMiembros")]
+    [PermisoDelServidor("Ver grupos restringidos", "verRestringidos")]
     public class CentroAnunciosController : ControllerBase
     {
         private readonly ICentroAnunciosService _service;
@@ -28,15 +33,16 @@ namespace Gestion.Colegial.Api.Controllers
         public async Task<IActionResult> Create([FromBody] CentroAnunciosRequest request)
         {
             Answer answer = await _service.Insert(request.Anu_Titulo, request.Anu_Contenido, request.Anu_FechaExpiracion, request.UsuarioRegistra,
-                request.Anu_Publico, request.Anu_NivId, request.Anu_CunId, request.Anu_SecId, request.Anu_Tipo, request.Anu_EsUrgente);
+                request.Anu_Publico, request.Anu_NivId, request.Anu_CunId, request.Anu_SecId, request.Anu_Tipo, request.Anu_EsUrgente,
+                request.Anu_GruId, new AlcanceGrupos { EmpId = request.EmpId, PuedeEditar = request.PuedeEditar, PuedeMiembros = request.PuedeMiembros, VerRestringidos = request.VerRestringidos });
             return Ok(answer);
         }
 
         [HttpGet("OpcionesAsync")]
         [RequierePantalla("Centro de anuncios")]
-        public async Task<IActionResult> Opciones(string tipo, int? padre)
+        public async Task<IActionResult> Opciones(string tipo, int? padre, int? empId, bool puedeEditar, bool puedeMiembros, bool verRestringidos)
         {
-            Answer answer = await _service.Opciones(tipo ?? "", padre);
+            Answer answer = await _service.Opciones(tipo ?? "", padre, new AlcanceGrupos { EmpId = empId, PuedeEditar = puedeEditar, PuedeMiembros = puedeMiembros, VerRestringidos = verRestringidos });
             return Ok(answer.Access || answer.Data is string ? Array.Empty<object>() : answer.Data);
         }
 
@@ -61,6 +67,12 @@ namespace Gestion.Colegial.Api.Controllers
         public int? Anu_SecId { get; set; }
         public string Anu_Tipo { get; set; } = "general";
         public bool Anu_EsUrgente { get; set; }
+        public int? Anu_GruId { get; set; }
+        // Alcance sobre grupos: lo pone el servidor con el usuario firmado.
+        public int? EmpId { get; set; }
+        public bool PuedeEditar { get; set; }
+        public bool PuedeMiembros { get; set; }
+        public bool VerRestringidos { get; set; }
     }
 
     public class CentroAnunciosDeleteRequest

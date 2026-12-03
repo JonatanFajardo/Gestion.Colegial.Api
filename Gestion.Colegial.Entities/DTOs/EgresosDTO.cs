@@ -66,6 +66,16 @@ namespace Gestion.Colegial.Entities.DTOs
         public int RefId { get; set; }
         public decimal Monto { get; set; }
         public string? Nota { get; set; }
+        /// <summary>Vacío = monto del año; 1 a 4 = monto de ese trimestre.</summary>
+        public int? Trimestre { get; set; }
+    }
+
+    /// <summary>Saldo inicial de efectivo sin depositar (script 107): fecha, monto y motivo; se registra una sola vez.</summary>
+    public class SaldoInicialGuardarDTO : EgresosEscritorDTO
+    {
+        public DateTime? Fecha { get; set; }
+        public decimal Monto { get; set; }
+        public string? Motivo { get; set; }
     }
 
     public class PresupuestoQuitarDTO : EgresosEscritorDTO

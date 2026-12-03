@@ -17,6 +17,8 @@ namespace Gestion.Colegial.DataAccess.Interfaces
         Task<Answer> Calcular(CierreAnioAccionDTO obj);
         Task<Answer> GuardarRegla(CierreAnioAccionDTO obj);
         Task<Answer> Recuperacion(CierreAnioAccionDTO obj);
+        Task<Answer> RecuperacionesDocente(int empId);
+        Task<Answer> RecuperacionDocente(CierreAnioAccionDTO obj);
         Task<Answer> Decidir(CierreAnioAccionDTO obj);
         Task<Answer> ConfirmarSeccion(CierreAnioAccionDTO obj);
         Task<Answer> DeshacerSeccion(CierreAnioAccionDTO obj);
