@@ -149,5 +149,43 @@ namespace Gestion.Colegial.Business.Services
             if (r != null) return Rechazo(r);
             return Escritura(await _repository.QuitarAvance(obj), "No se pudo quitar la marca de avance.");
         }
+
+        // ───────── 106 · revisión y publicación (espejo de Skuul), notas de clase y portal ─────────
+
+        public static readonly string[] AccionesFlujo = { "enviar", "retirar", "publicar", "devolver", "revisar" };
+        public static readonly string[] AccionesNota = { "enviar", "quitar", "aprobar", "devolver" };
+
+        public async Task<Answer> Historial(int id, int usuId) => id <= 0 || usuId <= 0 ? Vacia() : Revisar(await _repository.Historial(id, usuId));
+        public async Task<Answer> PorRevisar(int usuId) => usuId <= 0 ? Vacia() : Revisar(await _repository.PorRevisar(usuId));
+        public async Task<Answer> NotasClase(int id, int usuId) => id <= 0 || usuId <= 0 ? Vacia() : Revisar(await _repository.NotasClase(id, usuId));
+        public async Task<Answer> Portal(int usuId, int aluId) => aluId <= 0 || usuId <= 0 ? Vacia() : Revisar(await _repository.Portal(usuId, aluId));
+
+        public async Task<Answer> Flujo(TemarioFlujoDTO obj)
+        {
+            string? r = SinUsuario(obj) ?? (obj.Tem_Id <= 0 ? "No llegó el temario." : null);
+            if (r == null && (obj.Accion == null || !AccionesFlujo.Contains(obj.Accion))) r = "Acción desconocida.";
+            if (r == null && obj.Accion == "devolver" && string.IsNullOrWhiteSpace(obj.Comentario)) r = "Escriba qué hay que cambiar antes de devolver el temario.";
+            if (r != null) return Rechazo(r);
+            return Escritura(await _repository.Flujo(obj), "No se pudo cambiar el estado del temario.");
+        }
+
+        public async Task<Answer> GuardarNota(TemarioNotaClaseDTO obj)
+        {
+            string? r = SinUsuario(obj) ?? (obj.Tnc_Id <= 0 && (obj.Tem_Id <= 0 || obj.Cur_Id <= 0 || obj.Sec_Id <= 0 || obj.Mda_Id <= 0) ? "Elija la sección de la nota." : null);
+            if (r == null && (obj.Tnc_Semana < 1 || obj.Tnc_Semana > 30)) r = "La semana debe ser un número del 1 al 30.";
+            if (r == null && string.IsNullOrWhiteSpace(obj.Tnc_Objetivos)) r = "Escriba los objetivos de la semana.";
+            if (r == null && string.IsNullOrWhiteSpace(obj.Tnc_Actividades)) r = "Escriba qué se hizo en clase.";
+            if (r != null) return Rechazo(r);
+            return Escritura(await _repository.GuardarNota(obj), "No se pudo guardar la nota de clase.");
+        }
+
+        public async Task<Answer> NotaAccion(TemarioNotaAccionDTO obj)
+        {
+            string? r = SinUsuario(obj) ?? (obj.Tnc_Id <= 0 ? "No llegó la nota de clase." : null);
+            if (r == null && (obj.Accion == null || !AccionesNota.Contains(obj.Accion))) r = "Acción desconocida.";
+            if (r == null && obj.Accion == "devolver" && string.IsNullOrWhiteSpace(obj.Comentario)) r = "Escriba qué hay que cambiar antes de devolver la nota.";
+            if (r != null) return Rechazo(r);
+            return Escritura(await _repository.NotaAccion(obj), "No se pudo completar la acción sobre la nota de clase.");
+        }
     }
 }

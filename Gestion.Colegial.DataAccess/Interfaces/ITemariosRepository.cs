@@ -24,5 +24,13 @@ namespace Gestion.Colegial.DataAccess.Interfaces
         Task<Answer> QuitarTema(TemarioTemaAccionDTO obj);
         Task<Answer> MarcarAvance(TemarioAvanceDTO obj);
         Task<Answer> QuitarAvance(TemarioAvanceDTO obj);
+        // 106 · revisión, notas de clase y portal
+        Task<Answer> Historial(int id, int usuId);
+        Task<Answer> PorRevisar(int usuId);
+        Task<Answer> NotasClase(int id, int usuId);
+        Task<Answer> Portal(int usuId, int aluId);
+        Task<Answer> Flujo(TemarioFlujoDTO obj);
+        Task<Answer> GuardarNota(TemarioNotaClaseDTO obj);
+        Task<Answer> NotaAccion(TemarioNotaAccionDTO obj);
     }
 }

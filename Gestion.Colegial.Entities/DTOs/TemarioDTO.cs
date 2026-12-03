@@ -72,4 +72,39 @@ namespace Gestion.Colegial.Entities.DTOs
         public DateTime? Tav_Fecha { get; set; }
         public string? Tav_Nota { get; set; }
     }
+
+    /// <summary>
+    /// Paso del flujo de revisión (script 106). Accion: enviar | retirar | publicar | devolver | revisar.
+    /// Comentario: lo que hay que cambiar (devolver) o qué cambia y por qué (revisar).
+    /// </summary>
+    public class TemarioFlujoDTO : TemarioEscritorDTO
+    {
+        public int Tem_Id { get; set; }
+        public string? Accion { get; set; }
+        public string? Comentario { get; set; }
+    }
+
+    /// <summary>Escribir (Tnc_Id = 0) o cambiar una nota de clase semanal de una sección.</summary>
+    public class TemarioNotaClaseDTO : TemarioEscritorDTO
+    {
+        public int Tnc_Id { get; set; }
+        public int Tem_Id { get; set; }
+        public int Cur_Id { get; set; }
+        public int Sec_Id { get; set; }
+        public int Mda_Id { get; set; }
+        public int Tnc_Semana { get; set; }
+        public int? Tet_Id { get; set; }
+        public string? Tnc_Objetivos { get; set; }
+        public string? Tnc_Actividades { get; set; }
+        public string? Tnc_Tareas { get; set; }
+        public string? Tnc_Observaciones { get; set; }
+    }
+
+    /// <summary>Acción sobre una nota de clase. Accion: enviar | quitar | aprobar | devolver (con Comentario).</summary>
+    public class TemarioNotaAccionDTO : TemarioEscritorDTO
+    {
+        public int Tnc_Id { get; set; }
+        public string? Accion { get; set; }
+        public string? Comentario { get; set; }
+    }
 }
