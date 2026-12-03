@@ -397,6 +397,9 @@ builder.Services.AddScoped<IRequisitosGraduacionRepository, RequisitosGraduacion
 builder.Services.AddScoped<IRequisitosGraduacionService, RequisitosGraduacionService>();
 // Biblioteca
 builder.Services.AddScoped<IBibliotecaService, BibliotecaService>();
+// Carnets y etiquetas
+builder.Services.AddScoped<ICarnetsRepository, CarnetsRepository>();
+builder.Services.AddScoped<ICarnetsService, CarnetsService>();
 
 var app = builder.Build();
 
