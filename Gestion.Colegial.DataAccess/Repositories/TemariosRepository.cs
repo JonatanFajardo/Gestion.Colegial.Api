@@ -113,5 +113,37 @@ namespace Gestion.Colegial.DataAccess.Repositories
         {
             Entero("@Tet_Id", obj.Tet_Id), Entero("@Cur_Id", obj.Cur_Id), Entero("@Sec_Id", obj.Sec_Id), Entero("@Mda_Id", obj.Mda_Id), Usuario(obj)
         });
+
+        // ───────── 106 · revisión y publicación, notas de clase y portal de padres ─────────
+
+        public async Task<Answer> Historial(int id, int usuId) =>
+            await Read<PR_tbTemarioHistorial_ListResult>("app.PR_tbTemarioHistorial_List", new[] { Entero("@Tem_Id", id), Entero("@Usu_Id", usuId) });
+
+        public async Task<Answer> PorRevisar(int usuId) =>
+            await Read<PR_tbTemarios_PorRevisarResult>("app.PR_tbTemarios_PorRevisar", new[] { Entero("@Usu_Id", usuId) });
+
+        public async Task<Answer> NotasClase(int id, int usuId) =>
+            await Read<PR_tbTemarioNotasClase_ListResult>("app.PR_tbTemarioNotasClase_List", new[] { Entero("@Tem_Id", id), Entero("@Usu_Id", usuId) });
+
+        public async Task<Answer> Portal(int usuId, int aluId) =>
+            await Read<PR_Temario_PortalResult>("app.PR_Temario_Portal", new[] { Entero("@Usu_Id", usuId), Entero("@Alu_Id", aluId) });
+
+        public Task<Answer> Flujo(TemarioFlujoDTO obj) => Escribir("app.PR_tbTemarios_Flujo", new[]
+        {
+            Entero("@Tem_Id", obj.Tem_Id), Texto("@Accion", obj.Accion, DbType.AnsiString), Texto("@Comentario", obj.Comentario), Usuario(obj)
+        });
+
+        public Task<Answer> GuardarNota(TemarioNotaClaseDTO obj) => Escribir("app.PR_tbTemarioNotasClase_Guardar", new[]
+        {
+            Entero("@Tnc_Id", obj.Tnc_Id), Entero("@Tem_Id", obj.Tem_Id), Entero("@Cur_Id", obj.Cur_Id), Entero("@Sec_Id", obj.Sec_Id),
+            Entero("@Mda_Id", obj.Mda_Id), Entero("@Tnc_Semana", obj.Tnc_Semana), Entero("@Tet_Id", obj.Tet_Id),
+            Texto("@Tnc_Objetivos", obj.Tnc_Objetivos), Texto("@Tnc_Actividades", obj.Tnc_Actividades),
+            Texto("@Tnc_Tareas", obj.Tnc_Tareas), Texto("@Tnc_Observaciones", obj.Tnc_Observaciones), Usuario(obj)
+        });
+
+        public Task<Answer> NotaAccion(TemarioNotaAccionDTO obj) => Escribir("app.PR_tbTemarioNotasClase_Accion", new[]
+        {
+            Entero("@Tnc_Id", obj.Tnc_Id), Texto("@Accion", obj.Accion, DbType.AnsiString), Texto("@Comentario", obj.Comentario), Usuario(obj)
+        });
     }
 }
