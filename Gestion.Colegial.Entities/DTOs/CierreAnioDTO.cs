@@ -23,6 +23,8 @@ namespace Gestion.Colegial.Entities.DTOs
         public int? MaxRecuperacion { get; set; }
         public bool Forzar { get; set; }
         public int? Usuario { get; set; }
+        /// <summary>Empleado (docente) que registra una recuperación; lo fija la API con el usuario firmado.</summary>
+        public int? Emp_Id { get; set; }
         public bool PuedeCerrar { get; set; }
         public bool PuedeReabrir { get; set; }
     }

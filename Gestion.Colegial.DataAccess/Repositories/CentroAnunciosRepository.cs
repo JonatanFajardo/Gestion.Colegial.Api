@@ -1,6 +1,7 @@
 using Gestion.Colegial.DataAccess.Interfaces;
 using Gestion.Colegial.Entities;
 using Gestion.Colegial.Entities.Entities;
+using Gestion.Colegial.Entities.DTOs;
 using System;
 using System.Data;
 using System.Data.SqlClient;
@@ -18,7 +19,7 @@ namespace Gestion.Colegial.DataAccess.Repositories
         }
 
         public async Task<Answer> Insert(string Anu_Titulo, string Anu_Contenido, DateTime? Anu_FechaExpiracion, int UsuarioRegistra,
-            string Anu_Publico, int? Anu_NivId, int? Anu_CunId, int? Anu_SecId, string Anu_Tipo = "general", bool Anu_EsUrgente = false)
+            string Anu_Publico, int? Anu_NivId, int? Anu_CunId, int? Anu_SecId, string Anu_Tipo = "general", bool Anu_EsUrgente = false, int? Anu_GruId = null, AlcanceGrupos? alcance = null)
         {
             const string sql = "app.PR_CentroAnuncios_Insert";
             SqlParameter[] parameters =
@@ -33,17 +34,26 @@ namespace Gestion.Colegial.DataAccess.Repositories
                 new SqlParameter { ParameterName = "@Anu_SecId",            DbType = DbType.Int32,      Value = (object)Anu_SecId ?? DBNull.Value },
                 new SqlParameter { ParameterName = "@Anu_Tipo",             DbType = DbType.AnsiString, Value = Anu_Tipo ?? "general" },
                 new SqlParameter { ParameterName = "@Anu_EsUrgente",        DbType = DbType.Boolean,    Value = Anu_EsUrgente },
+                new SqlParameter { ParameterName = "@Anu_GruId",            DbType = DbType.Int32,      Value = (object?)Anu_GruId ?? DBNull.Value },
+                new SqlParameter { ParameterName = "@EmpId",                DbType = DbType.Int32,      Value = (object?)alcance?.EmpId ?? DBNull.Value },
+                new SqlParameter { ParameterName = "@PuedeEditar",          DbType = DbType.Boolean,    Value = alcance?.PuedeEditar ?? false },
+                new SqlParameter { ParameterName = "@PuedeMiembros",        DbType = DbType.Boolean,    Value = alcance?.PuedeMiembros ?? false },
+                new SqlParameter { ParameterName = "@VerRestringidos",      DbType = DbType.Boolean,    Value = alcance?.VerRestringidos ?? false },
             };
             return await Search<CentroAnunciosInsertResult>(sql, parameters);
         }
 
-        public async Task<Answer> Opciones(string tipo, int? padre)
+        public async Task<Answer> Opciones(string tipo, int? padre, AlcanceGrupos? alcance = null)
         {
             const string sql = "app.PR_CentroAnuncios_Opciones";
             SqlParameter[] parameters =
             {
                 new SqlParameter { ParameterName = "@Tipo",  DbType = DbType.AnsiString, Value = tipo },
                 new SqlParameter { ParameterName = "@Padre", DbType = DbType.Int32,      Value = (object)padre ?? DBNull.Value },
+                new SqlParameter { ParameterName = "@EmpId",           DbType = DbType.Int32,   Value = (object?)alcance?.EmpId ?? DBNull.Value },
+                new SqlParameter { ParameterName = "@PuedeEditar",     DbType = DbType.Boolean, Value = alcance?.PuedeEditar ?? false },
+                new SqlParameter { ParameterName = "@PuedeMiembros",   DbType = DbType.Boolean, Value = alcance?.PuedeMiembros ?? false },
+                new SqlParameter { ParameterName = "@VerRestringidos", DbType = DbType.Boolean, Value = alcance?.VerRestringidos ?? false },
             };
             return await SearchAll<CentroAnunciosOpcionResult>(sql, parameters);
         }

@@ -35,6 +35,21 @@ namespace Gestion.Colegial.Entities.Entities
         public string Registra { get; set; }
         public DateTime Tem_FechaRegistra { get; set; }
         public DateTime? Tem_FechaModifica { get; set; }
+        // 106 · revisión y publicación
+        public int Tem_Estado { get; set; }
+        public string EstadoTexto { get; set; }
+        public int Tem_Revision { get; set; }
+        public int? Tem_RevisionDe { get; set; }
+        public string Tem_NotaCambio { get; set; }
+        public string Tem_NotaRevision { get; set; }
+        public string EnviadoPor { get; set; }
+        public DateTime? Tem_FechaEnvio { get; set; }
+        public string PublicadoPor { get; set; }
+        public DateTime? Tem_FechaPublica { get; set; }
+        public int? RevisionAbiertaId { get; set; }
+        public int? RevisionAbierta { get; set; }
+        public int? VigenteId { get; set; }
+        public int NotasPendientes { get; set; }
     }
 
     /// <summary>Un tema del temario, con cuántas secciones ya lo dieron.</summary>
@@ -166,5 +181,101 @@ namespace Gestion.Colegial.Entities.Entities
         public int Id { get; set; }
         public int Tem_Id { get; set; }
         public int Cantidad { get; set; }
+    }
+
+    /// <summary>Un paso del historial de la línea del temario (todas sus revisiones), script 106.</summary>
+    public class PR_tbTemarioHistorial_ListResult
+    {
+        public int Teh_Id { get; set; }
+        public int Tem_Id { get; set; }
+        public int Tem_Revision { get; set; }
+        public int Tem_Estado { get; set; }
+        public string EstadoTexto { get; set; }
+        public bool Quitado { get; set; }
+        public string Teh_Accion { get; set; }
+        public string AccionTexto { get; set; }
+        public string Teh_Comentario { get; set; }
+        public string Usuario { get; set; }
+        public DateTime Teh_Fecha { get; set; }
+    }
+
+    /// <summary>Bandeja del revisor: temario en revisión (Tipo = temario) o notas de clase enviadas (Tipo = notas).</summary>
+    public class PR_tbTemarios_PorRevisarResult
+    {
+        public string Tipo { get; set; }
+        public int Tem_Id { get; set; }
+        public int Tem_Revision { get; set; }
+        public string Tem_Nombre { get; set; }
+        public string Materia { get; set; }
+        public string Grado { get; set; }
+        public string Curso { get; set; }
+        public string Semestre { get; set; }
+        public int Tem_Anio { get; set; }
+        public string Quien { get; set; }
+        public DateTime? Fecha { get; set; }
+        public int Pendientes { get; set; }
+    }
+
+    /// <summary>Una nota de clase semanal, con lo que la persona puede hacer en ella.</summary>
+    public class PR_tbTemarioNotasClase_ListResult
+    {
+        public int Tnc_Id { get; set; }
+        public int Tem_Id { get; set; }
+        public int? Tet_Id { get; set; }
+        public string Tet_Titulo { get; set; }
+        public int? TemaSemana { get; set; }
+        public int Cur_Id { get; set; }
+        public int Sec_Id { get; set; }
+        public int Mda_Id { get; set; }
+        public string Curso { get; set; }
+        public string Seccion { get; set; }
+        public string Jornada { get; set; }
+        public int Tnc_Semana { get; set; }
+        public string Tnc_Objetivos { get; set; }
+        public string Tnc_Actividades { get; set; }
+        public string Tnc_Tareas { get; set; }
+        public string Tnc_Observaciones { get; set; }
+        public string Tnc_Estado { get; set; }
+        public string EstadoTexto { get; set; }
+        public DateTime? Tnc_FechaEnvio { get; set; }
+        public DateTime? Tnc_FechaRevision { get; set; }
+        public string Tnc_ComentarioRevision { get; set; }
+        public int Usu_Id { get; set; }
+        public string Autor { get; set; }
+        public string RevisadoPor { get; set; }
+        public bool EsMia { get; set; }
+        public bool PuedeEditar { get; set; }
+        public bool PuedeRevisar { get; set; }
+        public DateTime FechaCambio { get; set; }
+    }
+
+    /// <summary>Portal de padres: un tema de un temario publicado, con el avance de la sección del hijo.</summary>
+    public class PR_Temario_PortalResult
+    {
+        public int Tem_Id { get; set; }
+        public string Materia { get; set; }
+        public string Tem_Nombre { get; set; }
+        public string Tem_Descripcion { get; set; }
+        public int Sem_Id { get; set; }
+        public string Semestre { get; set; }
+        public int Tem_Anio { get; set; }
+        public bool EsSemestreActual { get; set; }
+        public DateTime? Inicio { get; set; }
+        public int? SemanaActual { get; set; }
+        public int Total { get; set; }
+        public int Dados { get; set; }
+        public int Parciales { get; set; }
+        public int Omitidos { get; set; }
+        public int Esperados { get; set; }
+        public int Atrasados { get; set; }
+        public string Semaforo { get; set; }
+        public string Docentes { get; set; }
+        public int Tet_Id { get; set; }
+        public int Tet_Semana { get; set; }
+        public int Tet_Orden { get; set; }
+        public string Tet_Titulo { get; set; }
+        public string Tet_Objetivos { get; set; }
+        public string Tav_Estado { get; set; }
+        public DateTime? Tav_Fecha { get; set; }
     }
 }

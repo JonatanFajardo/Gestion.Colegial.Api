@@ -81,5 +81,12 @@ namespace Gestion.Colegial.Business.Services
             answer.Message = MessageShow.SuccessSave;
             return answer;
         }
-    }
+            public async Task<Answer> PortalList(int usuId, int aluId) => Revisar(await _repository.PortalList(usuId, aluId));
+
+        public async Task<Answer> PortalFind(int usuId, int docId)
+        {
+            Answer answer = await _repository.PortalFind(usuId, docId);
+            return answer.Access && answer.Data == null ? answer : Revisar(answer);
+        }
+}
 }

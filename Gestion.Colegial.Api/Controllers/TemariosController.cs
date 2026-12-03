@@ -127,5 +127,52 @@ namespace Gestion.Colegial.Api.Controllers
         [Route("QuitarAvanceAsync")]
         public async Task<IActionResult> QuitarAvance([FromBody] TemarioAvanceDTO obj) =>
             Escritura(await _service.QuitarAvance(obj), "No se pudo quitar la marca de avance.");
+
+        // ───────── 106 · revisión y publicación, notas de clase semanales y portal de padres ─────────
+
+        private const string Pantallas = "Temario y avance|Supervisar temarios";
+
+        /// <summary>Historial de la línea del temario (todas sus revisiones).</summary>
+        [HttpGet]
+        [Route("HistorialAsync")]
+        [RequierePantalla(Pantallas)]
+        public async Task<IActionResult> Historial(int value, int usuId) => Ok(Lista(await _service.Historial(value, usuId)));
+
+        /// <summary>Bandeja del revisor: temarios en revisión y notas de clase por revisar.</summary>
+        [HttpGet]
+        [Route("PorRevisarAsync")]
+        [RequierePantalla("Supervisar temarios")]
+        public async Task<IActionResult> PorRevisar(int usuId) => Ok(Lista(await _service.PorRevisar(usuId)));
+
+        [HttpGet]
+        [Route("NotasClaseAsync")]
+        [RequierePantalla(Pantallas)]
+        public async Task<IActionResult> NotasClase(int value, int usuId) => Ok(Lista(await _service.NotasClase(value, usuId)));
+
+        /// <summary>Portal de padres: temarios publicados de las materias del hijo (solo si es hijo del encargado).</summary>
+        [HttpGet]
+        [Route("PortalAsync")]
+        [RequierePantalla("Portal de padres")]
+        public async Task<IActionResult> Portal(int aluId, int usuId) => Ok(Lista(await _service.Portal(usuId, aluId)));
+
+        /// <summary>enviar · retirar · publicar · devolver · revisar (abre una revisión del publicado).</summary>
+        [HttpPost]
+        [Route("FlujoAsync")]
+        [RequierePantalla(Pantallas)]
+        public async Task<IActionResult> Flujo([FromBody] TemarioFlujoDTO obj) =>
+            Escritura(await _service.Flujo(obj), "No se pudo cambiar el estado del temario.");
+
+        [HttpPost]
+        [Route("GuardarNotaAsync")]
+        [RequierePantalla(Pantallas)]
+        public async Task<IActionResult> GuardarNota([FromBody] TemarioNotaClaseDTO obj) =>
+            Escritura(await _service.GuardarNota(obj), "No se pudo guardar la nota de clase.");
+
+        /// <summary>enviar · quitar (autor) · aprobar · devolver (revisor).</summary>
+        [HttpPost]
+        [Route("NotaAccionAsync")]
+        [RequierePantalla(Pantallas)]
+        public async Task<IActionResult> NotaAccion([FromBody] TemarioNotaAccionDTO obj) =>
+            Escritura(await _service.NotaAccion(obj), "No se pudo completar la acción sobre la nota de clase.");
     }
 }

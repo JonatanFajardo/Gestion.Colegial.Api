@@ -21,7 +21,7 @@ namespace Gestion.Colegial.Business.Services
             _repository = repository;
         }
 
-        private static readonly string[] Entidades = { "gasto", "deposito", "presupuesto", "mes", "categoria", "cuenta" };
+        private static readonly string[] Entidades = { "gasto", "deposito", "presupuesto", "mes", "categoria", "cuenta", "saldoinicial" };
 
         private static Answer Revisar(Answer answer)
         {
@@ -86,7 +86,26 @@ namespace Gestion.Colegial.Business.Services
 
         public async Task<Answer> Meses(int anio) => AnioValido(anio) ? Revisar(await _repository.Meses(anio)) : Vacia();
 
-        public async Task<Answer> Presupuesto(int anio) => AnioValido(anio) ? Revisar(await _repository.Presupuesto(anio)) : Vacia();
+        public async Task<Answer> Presupuesto(int anio, int? trimestre = null) =>
+            AnioValido(anio) && (trimestre == null || trimestre is >= 1 and <= 4) ? Revisar(await _repository.Presupuesto(anio, trimestre)) : Vacia();
+
+        public async Task<Answer> SaldoInicial() => Revisar(await _repository.SaldoInicial());
+
+        public async Task<Answer> GuardarSaldoInicial(SaldoInicialGuardarDTO obj)
+        {
+            if (obj == null || !FechaValida(obj.Fecha)) return Rechazo("Indique la fecha del saldo inicial.");
+            if (obj.Monto <= 0) return Rechazo("El monto debe ser mayor que cero.");
+            if (string.IsNullOrWhiteSpace(obj.Motivo)) return Rechazo("Escriba el motivo (por ejemplo: efectivo en caja al empezar a usar el sistema).");
+            if (Largo(obj.Motivo, 300)) return Rechazo("El motivo admite hasta 300 caracteres.");
+            return Escritura(await _repository.GuardarSaldoInicial(obj), "No se pudo registrar el saldo inicial.");
+        }
+
+        public async Task<Answer> AnularSaldoInicial(EgresoAnularDTO obj)
+        {
+            if (obj == null || string.IsNullOrWhiteSpace(obj.Motivo)) return Rechazo("Escriba por qué se anula el saldo inicial.");
+            if (Largo(obj.Motivo, 300)) return Rechazo("El motivo admite hasta 300 caracteres.");
+            return Escritura(await _repository.AnularSaldoInicial(obj), "No se pudo anular el saldo inicial.");
+        }
 
         public async Task<Answer> IngresosEgresos(int anio) => AnioValido(anio) ? Revisar(await _repository.IngresosEgresos(anio)) : Vacia();
 
@@ -154,6 +173,7 @@ namespace Gestion.Colegial.Business.Services
             if (obj.Tipo != "G" && obj.Tipo != "I") return Rechazo("Diga si el monto es de un gasto o de un ingreso.");
             if (obj.RefId <= 0) return Rechazo("Elija la categoría de gasto o el concepto de pago.");
             if (obj.Monto < 0) return Rechazo("El monto no puede ser negativo.");
+            if (obj.Trimestre != null && (obj.Trimestre < 1 || obj.Trimestre > 4)) return Rechazo("El trimestre debe ser de 1 a 4.");
             if (Largo(obj.Nota, 1000)) return Rechazo("La nota admite hasta 1000 caracteres.");
             return Escritura(await _repository.GuardarPresupuesto(obj), "No se pudo guardar el presupuesto.");
         }

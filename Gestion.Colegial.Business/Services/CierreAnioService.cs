@@ -112,6 +112,19 @@ namespace Gestion.Colegial.Business.Services
             return Escritura(await _repository.Recuperacion(obj), "No se pudo guardar la nota de recuperación.");
         }
 
+        public async Task<Answer> RecuperacionesDocente(int empId) =>
+            empId <= 0 ? new Answer { Access = false, Data = new List<object>() } : Revisar(await _repository.RecuperacionesDocente(empId));
+
+        public async Task<Answer> RecuperacionDocente(CierreAnioAccionDTO obj)
+        {
+            if (obj == null || obj.Usuario == null || obj.Usuario <= 0 || obj.Emp_Id == null || obj.Emp_Id <= 0)
+                return Rechazo("Solo el personal docente con clases asignadas puede registrar recuperaciones.");
+            if (obj.Rea_Id == null || obj.Rea_Id <= 0) return Rechazo("Elija la materia.");
+            if (obj.Nota.HasValue && (obj.Nota < 0 || obj.Nota > 100 || obj.Nota != decimal.Truncate(obj.Nota.Value)))
+                return Rechazo("La nota de recuperación debe ser un número entero entre 0 y 100.");
+            return Escritura(await _repository.RecuperacionDocente(obj), "No se pudo guardar la nota de recuperación.");
+        }
+
         public async Task<Answer> Decidir(CierreAnioAccionDTO obj)
         {
             string? problema = ValidarCerrar(obj);

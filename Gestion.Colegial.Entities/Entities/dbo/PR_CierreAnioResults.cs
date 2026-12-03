@@ -94,6 +94,28 @@ namespace Gestion.Colegial.Entities.Entities
         public bool Confirmada { get; set; }
     }
 
+    /// <summary>Materia en recuperación de las clases de un docente (año en cierre).</summary>
+    public class PR_CierreAnio_RecuperacionDocenteResult
+    {
+        public int Rea_Id { get; set; }
+        public int Ani_Id { get; set; }
+        public int Anio { get; set; }
+        public string? Alumno { get; set; }
+        public string? Identidad { get; set; }
+        public string? Materia { get; set; }
+        public string? Grado { get; set; }
+        public string? Seccion { get; set; }
+        public decimal? Promedio { get; set; }
+        public decimal? NotaRecuperacion { get; set; }
+        public decimal? NotaFinal { get; set; }
+        public string? Resultado { get; set; }
+        public bool? AproboRecuperacion { get; set; }
+        public decimal? NotaMinima { get; set; }
+        public bool Editable { get; set; }
+        public bool Confirmada { get; set; }
+        public DateTime? FechaRecuperacion { get; set; }
+    }
+
     /// <summary>Decisión de promoción de un alumno.</summary>
     public class PR_CierreAnio_DecisionResult
     {

@@ -22,6 +22,7 @@ namespace Gestion.Colegial.Entities.Entities
         public string TipoNombre { get; set; }
         public bool Anu_EsUrgente { get; set; }
         public bool Silenciado { get; set; }
+        public int? Anu_GruId { get; set; }
     }
 
     public class CentroAnunciosInsertResult

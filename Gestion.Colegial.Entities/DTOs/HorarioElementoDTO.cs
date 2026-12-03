@@ -21,6 +21,8 @@ namespace Gestion.Colegial.Entities.DTOs
         public string? Hel_Icono { get; set; }
         public bool Hel_Activo { get; set; } = true;
         public int? Usuario { get; set; }
+        /// <summary>true = guardar aunque queden clases encima (quien edita ya vio la lista).</summary>
+        public bool ConfirmarClases { get; set; }
     }
 
     /// <summary>Quitar (borrado lógico) un elemento fijo.</summary>

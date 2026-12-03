@@ -11,6 +11,7 @@ namespace Gestion.Colegial.DataAccess.Interfaces
         Task<Answer> Visor(int anio);
         Task<Answer> SeccionesVisor(int anio);
         Task<Answer> Opciones(string nivel, int? aniId, int? nivId, int? cunId, int? mdaId);
+        Task<Answer> Afectadas(HorarioElementoGuardarDTO obj);
         Task<Answer> Choque(int cunId, int secId, int? mdaId, int anio, int diaId, int horaInicio, int horaFin);
         Task<Answer> Guardar(HorarioElementoGuardarDTO obj);
         Task<Answer> Eliminar(HorarioElementoEliminarDTO obj);

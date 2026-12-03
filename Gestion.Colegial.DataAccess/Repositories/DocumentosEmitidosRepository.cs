@@ -47,5 +47,12 @@ namespace Gestion.Colegial.DataAccess.Repositories
             };
             return await Search<PR_tbDocumentosEmitidos_EmitirResult>("app.PR_tbDocumentosEmitidos_Emitir", p);
         }
-    }
+            /// <summary>Portal de padres (script 101): solo los documentos de un hijo del encargado de la cuenta.</summary>
+        public async Task<Answer> PortalList(int usuId, int aluId) =>
+            await Read<PR_tbDocumentosEmitidos_ListResult>("app.PR_Portal_Documentos_List", new[] { Entero("@Usu_Id", usuId), Entero("@Alu_Id", aluId) });
+
+        /// <summary>Sin fila (Data null) si no existe, no es de un hijo o el colegio no lo muestra a la familia.</summary>
+        public async Task<Answer> PortalFind(int usuId, int docId) =>
+            await Search<PR_tbDocumentosEmitidos_FindResult>("app.PR_Portal_Documentos_Find", new[] { Entero("@Usu_Id", usuId), Entero("@Doc_Id", docId) });
+}
 }

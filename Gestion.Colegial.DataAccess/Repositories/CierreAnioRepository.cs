@@ -84,6 +84,18 @@ namespace Gestion.Colegial.DataAccess.Repositories
                 Entero("@Rea_Id", obj.Rea_Id),
                 Decimal("@Nota", obj.Nota)));
 
+        public Task<Answer> RecuperacionesDocente(int empId) =>
+            Read<PR_CierreAnio_RecuperacionDocenteResult>("app.PR_CierreAnio_RecuperacionesDocente", new[] { Entero("@Emp_Id", empId) });
+
+        public Task<Answer> RecuperacionDocente(CierreAnioAccionDTO obj) =>
+            Escribir("app.PR_CierreAnio_RecuperacionDocente", new[]
+            {
+                Entero("@Rea_Id", obj.Rea_Id),
+                Decimal("@Nota", obj.Nota),
+                Entero("@Usuario", obj.Usuario),
+                Entero("@Emp_Id", obj.Emp_Id)
+            });
+
         public Task<Answer> Decidir(CierreAnioAccionDTO obj) =>
             Escribir("app.PR_CierreAnio_Decidir", ConEscritor(obj,
                 Entero("@Pra_Id", obj.Pra_Id),
