@@ -59,5 +59,31 @@ namespace Gestion.Colegial.Api.Controllers
             Answer answer = await _service.Emitir(obj);
             return Ok(answer.Data);
         }
-    }
+            /// <summary>
+        /// Portal de padres: documentos emitidos de un hijo del encargado de la cuenta. El usuario lo pone
+        /// el servidor; el procedimiento no devuelve nada si el alumno no es su hijo.
+        /// </summary>
+        [HttpGet]
+        [Route("PortalListAsync")]
+        [DatoDelServidor(DatoUsuario.Usuario, "usuId")]
+        [RequierePantalla("Portal de padres")]
+        public async Task<IActionResult> PortalList(int aluId, int? usuId)
+        {
+            if (usuId is not > 0) return Ok(Array.Empty<object>());
+            Answer answer = await _service.PortalList(usuId.Value, aluId);
+            return Ok(answer.Access || answer.Data is string || answer.Data == null ? Array.Empty<object>() : answer.Data);
+        }
+
+        /// <summary>Portal de padres: un documento con su contenido; respuesta vacía si no es de un hijo o no se muestra.</summary>
+        [HttpGet]
+        [Route("PortalFindAsync")]
+        [DatoDelServidor(DatoUsuario.Usuario, "usuId")]
+        [RequierePantalla("Portal de padres")]
+        public async Task<IActionResult> PortalFind(int value, int? usuId)
+        {
+            if (usuId is not > 0) return Ok(null);
+            Answer answer = await _service.PortalFind(usuId.Value, value);
+            return Ok(answer.Access || answer.Data is string ? null : answer.Data);
+        }
+}
 }
