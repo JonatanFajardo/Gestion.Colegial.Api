@@ -397,6 +397,9 @@ builder.Services.AddScoped<IRequisitosGraduacionRepository, RequisitosGraduacion
 builder.Services.AddScoped<IRequisitosGraduacionService, RequisitosGraduacionService>();
 // Biblioteca
 builder.Services.AddScoped<IBibliotecaService, BibliotecaService>();
+// Comentarios del docente en el boletín (script 102)
+builder.Services.AddScoped<IComentariosBoletinRepository, ComentariosBoletinRepository>();
+builder.Services.AddScoped<IComentariosBoletinService, ComentariosBoletinService>();
 
 var app = builder.Build();
 
