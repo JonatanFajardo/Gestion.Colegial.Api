@@ -248,6 +248,8 @@ builder.Services.AddScoped<ICajaCorreccionesRepository, CajaCorreccionesReposito
 builder.Services.AddScoped<IEgresosRepository, EgresosRepository>();
 // Biblioteca
 builder.Services.AddScoped<IBibliotecaRepository, BibliotecaRepository>();
+// Encuestas del portal
+builder.Services.AddScoped<IEncuestasRepository, EncuestasRepository>();
 
 // Services
 builder.Services.AddTransient<ApiBaseController>();
@@ -403,6 +405,8 @@ builder.Services.AddScoped<ICarnetsService, CarnetsService>();
 // Cartas a padres
 builder.Services.AddScoped<ICartasPadresRepository, CartasPadresRepository>();
 builder.Services.AddScoped<ICartasPadresService, CartasPadresService>();
+// Encuestas del portal
+builder.Services.AddScoped<IEncuestasService, EncuestasService>();
 
 var app = builder.Build();
 
