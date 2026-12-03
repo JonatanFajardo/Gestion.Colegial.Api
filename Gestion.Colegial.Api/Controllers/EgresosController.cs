@@ -93,7 +93,16 @@ namespace Gestion.Colegial.Api.Controllers
 
         [HttpGet("PresupuestoAsync")]
         [RequierePantalla("Presupuesto")]
-        public async Task<IActionResult> Presupuesto(int anio) => Ok(Lista(await _service.Presupuesto(anio)));
+        public async Task<IActionResult> Presupuesto(int anio, int? trimestre) => Ok(Lista(await _service.Presupuesto(anio, trimestre)));
+
+        /// <summary>Saldo inicial de efectivo vigente (sin datos si no se ha registrado).</summary>
+        [HttpGet("SaldoInicialAsync")]
+        [RequierePantalla("Gastos|Depósitos al banco")]
+        public async Task<IActionResult> SaldoInicial()
+        {
+            Answer answer = await _service.SaldoInicial();
+            return Ok(answer.Access || answer.Data is string ? null : answer.Data);
+        }
 
         [HttpGet("IngresosEgresosAsync")]
         [RequierePantalla("Gastos|Analisis ingresos vs egresos|Estado de resultados mensual")]
@@ -130,6 +139,16 @@ namespace Gestion.Colegial.Api.Controllers
         [RequierePantalla("Administrar depósitos")]
         public async Task<IActionResult> AnularDeposito([FromBody] EgresoAnularDTO obj) =>
             Escritura(await _service.AnularDeposito(obj), "No se pudo anular el depósito.");
+
+        [HttpPost("GuardarSaldoInicialAsync")]
+        [RequierePantalla("Registrar saldo inicial de efectivo")]
+        public async Task<IActionResult> GuardarSaldoInicial([FromBody] SaldoInicialGuardarDTO obj) =>
+            Escritura(await _service.GuardarSaldoInicial(obj), "No se pudo registrar el saldo inicial.");
+
+        [HttpPost("AnularSaldoInicialAsync")]
+        [RequierePantalla("Registrar saldo inicial de efectivo")]
+        public async Task<IActionResult> AnularSaldoInicial([FromBody] EgresoAnularDTO obj) =>
+            Escritura(await _service.AnularSaldoInicial(obj), "No se pudo anular el saldo inicial.");
 
         [HttpPost("GuardarPresupuestoAsync")]
         [RequierePantalla("Editar presupuesto")]

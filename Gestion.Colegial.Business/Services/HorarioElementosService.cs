@@ -73,6 +73,10 @@ namespace Gestion.Colegial.Business.Services
                 ? Revisar(await _repository.Choque(cunId, secId, mdaId > 0 ? mdaId : null, anio, diaId, horaInicio, horaFin))
                 : Vacia();
 
+        /// <summary>Clases del horario que quedarían encima de un elemento aún sin guardar.</summary>
+        public async Task<Answer> Afectadas(HorarioElementoGuardarDTO obj) =>
+            obj == null || obj.Ani_Id <= 0 || !obj.Hel_Activo ? Vacia() : Revisar(await _repository.Afectadas(obj));
+
         public async Task<Answer> Guardar(HorarioElementoGuardarDTO obj)
         {
             if (obj == null || obj.Ani_Id <= 0) return Rechazo("Elija el año lectivo.");

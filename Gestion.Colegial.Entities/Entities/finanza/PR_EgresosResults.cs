@@ -127,6 +127,19 @@ namespace Gestion.Colegial.Entities.Entities
         public string? UltimoDepositoCuenta { get; set; }
         public int? DiasDesdeUltimo { get; set; }
         public int CuentasActivas { get; set; }
+        public DateTime? SaldoInicialFecha { get; set; }
+        public decimal? SaldoInicialMonto { get; set; }
+        public string? SaldoInicialMotivo { get; set; }
+    }
+
+    public class PR_SaldoInicialEfectivoResult
+    {
+        public int Sie_Id { get; set; }
+        public DateTime Sie_Fecha { get; set; }
+        public decimal Sie_Monto { get; set; }
+        public string Sie_Motivo { get; set; }
+        public DateTime Sie_FechaRegistra { get; set; }
+        public string? RegistradoPor { get; set; }
     }
 
     public class PR_Depositos_ConciliacionResult
@@ -140,6 +153,7 @@ namespace Gestion.Colegial.Entities.Entities
         public decimal PorDepositar { get; set; }
         public int Depositos { get; set; }
         public decimal SaldoInicial { get; set; }
+        public decimal SaldoApertura { get; set; }
     }
 
     public class PR_MesesContables_ListarResult
@@ -176,6 +190,9 @@ namespace Gestion.Colegial.Entities.Entities
         public string? Pre_Nota { get; set; }
         public string? UsuarioCambio { get; set; }
         public DateTime? FechaCambio { get; set; }
+        public int? Trimestre { get; set; }
+        /// <summary>anual | trimestres | ninguno</summary>
+        public string? TipoPresupuesto { get; set; }
     }
 
     public class PR_Finanza_IngresosEgresosResult

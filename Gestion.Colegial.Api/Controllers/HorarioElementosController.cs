@@ -68,6 +68,11 @@ namespace Gestion.Colegial.Api.Controllers
         public async Task<IActionResult> Choque(int cunId, int secId, int? mdaId, int anio, int diaId, int horaInicio, int horaFin) =>
             Ok(Lista(await _service.Choque(cunId, secId, mdaId, anio, diaId, horaInicio, horaFin)));
 
+        /// <summary>Clases que quedarían encima del elemento (para mostrar la lista antes de guardar).</summary>
+        [HttpPost("AfectadasAsync")]
+        [RequierePantalla(Editar)]
+        public async Task<IActionResult> Afectadas([FromBody] HorarioElementoGuardarDTO obj) => Ok(Lista(await _service.Afectadas(obj)));
+
         [HttpPost("GuardarAsync")]
         [RequierePantalla(Editar)]
         [DatoDelServidor(DatoUsuario.Usuario, "Usuario")]

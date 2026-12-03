@@ -65,8 +65,17 @@ namespace Gestion.Colegial.DataAccess.Repositories
         public Task<Answer> Meses(int anio) =>
             Read<PR_MesesContables_ListarResult>("finanza.PR_MesesContables_Listar", new[] { Entero("@Anio", anio) });
 
-        public Task<Answer> Presupuesto(int anio) =>
-            Read<PR_Presupuesto_EjecucionResult>("finanza.PR_Presupuesto_Ejecucion", new[] { Entero("@Anio", anio) });
+        public Task<Answer> Presupuesto(int anio, int? trimestre = null) =>
+            Read<PR_Presupuesto_EjecucionResult>("finanza.PR_Presupuesto_Ejecucion", new[] { Entero("@Anio", anio), Entero("@Trimestre", trimestre) });
+
+        public Task<Answer> SaldoInicial() =>
+            Search<PR_SaldoInicialEfectivoResult>("finanza.PR_SaldoInicialEfectivo_Obtener", Array.Empty<SqlParameter>());
+
+        public Task<Answer> GuardarSaldoInicial(SaldoInicialGuardarDTO o) =>
+            Escribir("finanza.PR_SaldoInicialEfectivo_Guardar", Fecha("@Fecha", o.Fecha), Dinero("@Monto", o.Monto), Texto("@Motivo", o.Motivo), Entero("@Usuario", o.Usuario));
+
+        public Task<Answer> AnularSaldoInicial(EgresoAnularDTO o) =>
+            Escribir("finanza.PR_SaldoInicialEfectivo_Anular", Texto("@Motivo", o.Motivo), Entero("@Usuario", o.Usuario));
 
         public Task<Answer> IngresosEgresos(int anio) =>
             Read<PR_Finanza_IngresosEgresosResult>("finanza.PR_Finanza_IngresosEgresos", new[] { Entero("@Anio", anio) });
@@ -99,7 +108,8 @@ namespace Gestion.Colegial.DataAccess.Repositories
         public Task<Answer> GuardarPresupuesto(PresupuestoGuardarDTO o) =>
             Escribir("finanza.PR_Presupuesto_Guardar", Entero("@Anio", o.Anio),
                 new SqlParameter { ParameterName = "@Tipo", DbType = DbType.AnsiStringFixedLength, Size = 1, Value = (object?)o.Tipo ?? DBNull.Value },
-                Entero("@RefId", o.RefId), Dinero("@Monto", o.Monto), Texto("@Nota", o.Nota), Entero("@Usuario", o.Usuario));
+                Entero("@RefId", o.RefId), Dinero("@Monto", o.Monto), Texto("@Nota", o.Nota), Entero("@Usuario", o.Usuario),
+                Entero("@Trimestre", o.Trimestre));
 
         public Task<Answer> QuitarPresupuesto(PresupuestoQuitarDTO o) =>
             Escribir("finanza.PR_Presupuesto_Quitar", Entero("@Pre_Id", o.Pre_Id), Entero("@Usuario", o.Usuario));

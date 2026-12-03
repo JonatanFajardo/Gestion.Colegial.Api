@@ -16,7 +16,10 @@ namespace Gestion.Colegial.Business.Interfaces
         Task<Answer> Efectivo(DateTime? hoy);
         Task<Answer> Conciliacion(DateTime? desde, DateTime? hasta, string? agrupar);
         Task<Answer> Meses(int anio);
-        Task<Answer> Presupuesto(int anio);
+        Task<Answer> Presupuesto(int anio, int? trimestre = null);
+        Task<Answer> SaldoInicial();
+        Task<Answer> GuardarSaldoInicial(SaldoInicialGuardarDTO obj);
+        Task<Answer> AnularSaldoInicial(EgresoAnularDTO obj);
         Task<Answer> IngresosEgresos(int anio);
 
         Task<Answer> GuardarCategoria(CategoriaGastoGuardarDTO obj);
