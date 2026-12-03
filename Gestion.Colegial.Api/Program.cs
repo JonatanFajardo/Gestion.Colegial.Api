@@ -400,6 +400,9 @@ builder.Services.AddScoped<IBibliotecaService, BibliotecaService>();
 // Carnets y etiquetas
 builder.Services.AddScoped<ICarnetsRepository, CarnetsRepository>();
 builder.Services.AddScoped<ICarnetsService, CarnetsService>();
+// Cartas a padres
+builder.Services.AddScoped<ICartasPadresRepository, CartasPadresRepository>();
+builder.Services.AddScoped<ICartasPadresService, CartasPadresService>();
 
 var app = builder.Build();
 
