@@ -225,7 +225,7 @@ BEGIN
 
         -- Mora total alta
         SELECT
-            N'Cartera en mora: Q ' + FORMAT(@MoraTotal, 'N2') AS Mensaje,
+            N'Cartera en mora: L ' + FORMAT(@MoraTotal, 'N2') AS Mensaje,
             N'mora' AS Tipo, N'alta' AS Urgencia, 1 AS Orden
         WHERE @MoraTotal > 0
 
@@ -266,7 +266,7 @@ BEGIN
 
         -- Pago grande del día
         SELECT TOP 1
-            N'Mayor cobro del mes: Q ' + FORMAT(Pag_MontoTotal, 'N2') AS Mensaje,
+            N'Mayor cobro del mes: L ' + FORMAT(Pag_MontoTotal, 'N2') AS Mensaje,
             N'pago' AS Tipo, N'baja' AS Urgencia, 5 AS Orden
         FROM finanza.tbPagos
         WHERE Pag_EsEliminado = 0

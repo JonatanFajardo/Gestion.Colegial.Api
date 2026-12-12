@@ -499,8 +499,11 @@ BEGIN
     FROM app.FN_CierresParcial_Alumnos(@Anio) al
     WHERE NOT EXISTS (SELECT 1 FROM app.tbHorarios h
                       WHERE h.Hor_Año = @Anio AND ISNULL(h.Hor_EsEliminado, 0) = 0
-                        AND h.Cur_Id = al.Cur_Id AND h.Cun_Id = al.Cun_Id AND h.Sec_Id = al.Sec_Id AND h.Mda_Id = al.Mda_Id);
+                        AND h.Cur_Id = al.Cur_Id AND h.Cun_Id = al.Cun_Id AND h.Sec_Id = al.Sec_Id AND h.Mda_Id = al.Mda_Id)
+    OPTION (RECOMPILE);
 
+    -- OPTION (RECOMPILE): con un plan guardado de otro año o de antes de cargar datos, esta consulta
+    -- pasaba de 0,25 s a más de 3 min y la API la cortaba (la pantalla quedaba vacía).
     SELECT @Anio AS Anio,
            s.Sem_Id, p.Pac_Id,
            app.FN_CierresParcial_NombreParcial(p.Pac_Id)  AS Parcial,
@@ -541,7 +544,8 @@ BEGIN
                    AND n.Not_EsEliminado = 0 AND n.Not_EsActivo = 1) t
     OUTER APPLY (SELECT x.Inicio, x.Fin FROM app.FN_SemestresAnio(@Anio) x WHERE x.Sem_Id = s.Sem_Id) sm
     WHERE ISNULL(s.Sem_EsEliminado, 0) = 0 AND ISNULL(p.Pac_EsEliminado, 0) = 0
-    ORDER BY s.Sem_Id, p.Pac_Id;
+    ORDER BY s.Sem_Id, p.Pac_Id
+    OPTION (RECOMPILE);
 END
 GO
 
