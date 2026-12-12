@@ -215,7 +215,7 @@ BEGIN
                                                   AND Cco_FechaVencimiento < @Fecha), 0);
     IF @MontoMora > 0
         INSERT INTO @Alertas VALUES (
-            N'Mora acumulada: Q' + FORMAT(@MontoMora, 'N2'),
+            N'Mora acumulada: L ' + FORMAT(@MontoMora, 'N2'),
             N'mora',
             CASE WHEN @MontoMora > 5000 THEN N'alta' WHEN @MontoMora > 1000 THEN N'media' ELSE N'baja' END,
             2);
@@ -240,7 +240,7 @@ BEGIN
 
     IF @TotalCobrado > 0
         INSERT INTO @Alertas VALUES (
-            N'Cobros del día: Q' + FORMAT(@TotalCobrado, 'N2') + N' (' + CAST(@CantCobros AS NVARCHAR) + N' transacciones).',
+            N'Cobros del día: L ' + FORMAT(@TotalCobrado, 'N2') + N' (' + CAST(@CantCobros AS NVARCHAR) + N' transacciones).',
             N'cobros_ok',
             N'baja',
             5);

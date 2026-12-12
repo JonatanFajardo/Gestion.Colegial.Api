@@ -24,8 +24,8 @@ namespace Gestion.Colegial.DataAccess.Repositories
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddRange(new[]
                     {
-                        new SqlParameter { ParameterName = "@Anio", DbType = DbType.Int32, Value = Anio },
-                        new SqlParameter { ParameterName = "@Mes",  DbType = DbType.Int32, Value = Mes  },
+                        new SqlParameter { ParameterName = "@Anio", DbType = DbType.Int32, Value = Anio > 0 ? Anio : (object)DBNull.Value },
+                        new SqlParameter { ParameterName = "@Mes",  DbType = DbType.Int32, Value = Mes > 0 ? Mes : (object)DBNull.Value },
                     });
                     using var adapter = new SqlDataAdapter(cmd);
                     await Task.Run(() => adapter.Fill(ds));
