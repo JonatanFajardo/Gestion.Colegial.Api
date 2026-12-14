@@ -2,7 +2,6 @@
 using Gestion.Colegial.Business.Services;
 using Gestion.Colegial.Entities;
 using Gestion.Colegial.Entities.Entities;
-using Gestion.Colegial.Entities.Entities.app;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Gestion.Colegial.Api.Controllers
@@ -86,6 +85,23 @@ namespace Gestion.Colegial.Api.Controllers
         //    Answer answer = await horaService.Detail(value);
         //    return Ok(answer.Data);
         //}
+
+        [HttpGet]
+        [Route("ExistAsync")]
+        public async Task<IActionResult> Exist(string value)
+        {
+            if (value == null)
+            {
+                return NotFound();
+            }
+            Answer answer = await _horaService.Exist(value);
+
+            if (answer.Access)
+            {
+                return BadRequest(answer.Message);
+            }
+            return Ok(answer.Data);
+        }
 
         [HttpPut]
         //[ResponseType(typeof(tbHoras))]
