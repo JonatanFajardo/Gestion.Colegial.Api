@@ -58,12 +58,12 @@ GO
 /* ───────────── Accesos ───────────── */
 CREATE OR ALTER PROCEDURE seguridad.PR_tbAccesos_Registrar
     @Usuario nvarchar(100), @Usu_Id int = NULL, @Ip varchar(45) = NULL,
-    @Resultado varchar(12), @Motivo nvarchar(200) = NULL, @Agente nvarchar(300) = NULL
+    @Resultado varchar(12), @Motivo nvarchar(200) = NULL, @Navegador nvarchar(300) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
     INSERT INTO seguridad.tbAccesos (Acc_Usuario, Usu_Id, Acc_Ip, Acc_Resultado, Acc_Motivo, Acc_Agente)
-    VALUES (LEFT(ISNULL(@Usuario, N''), 100), @Usu_Id, LEFT(@Ip, 45), @Resultado, LEFT(@Motivo, 200), LEFT(@Agente, 300));
+    VALUES (LEFT(ISNULL(@Usuario, N''), 100), @Usu_Id, LEFT(@Ip, 45), @Resultado, LEFT(@Motivo, 200), LEFT(@Navegador, 300));
     SELECT @@ROWCOUNT AS Filas;
 END
 GO
