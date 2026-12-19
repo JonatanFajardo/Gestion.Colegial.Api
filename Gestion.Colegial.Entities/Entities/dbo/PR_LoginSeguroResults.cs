@@ -20,6 +20,8 @@ namespace Gestion.Colegial.Entities.Entities
     {
         public int Habilitado { get; set; }
         public string? Sello { get; set; }
+        /// <summary>0 = el administrador cerró esta sesión (1 si no se preguntó por una sesión).</summary>
+        public int SesionActiva { get; set; } = 1;
     }
 
     /// <summary>

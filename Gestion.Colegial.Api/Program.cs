@@ -254,6 +254,8 @@ builder.Services.AddScoped<IEncuestasRepository, EncuestasRepository>();
 // Services
 builder.Services.AddTransient<ApiBaseController>();
 builder.Services.AddScoped<IUsuarioService, UsuarioService>();
+builder.Services.AddScoped<ICuentasRepository, CuentasRepository>();
+builder.Services.AddScoped<ICuentasService, CuentasService>();
 builder.Services.AddScoped<IRolesService, RolesService>();
 builder.Services.AddScoped<IAlumnoService, AlumnoService>();
 builder.Services.AddScoped<IAulaService, AulaService>();

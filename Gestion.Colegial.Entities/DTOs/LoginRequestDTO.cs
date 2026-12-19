@@ -14,5 +14,8 @@ namespace Gestion.Colegial.Entities.DTOs
 
         /// <summary>IP del navegador, tal como la ve el ADM (la API solo ve la del ADM).</summary>
         public string? IpCliente { get; set; }
+
+        /// <summary>Navegador de la persona (para la lista de sesiones y de accesos).</summary>
+        public string? UserAgent { get; set; }
     }
 }

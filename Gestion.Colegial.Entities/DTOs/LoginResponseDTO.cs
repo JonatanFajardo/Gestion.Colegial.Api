@@ -20,5 +20,7 @@ namespace Gestion.Colegial.Entities.DTOs
         public string Rol_Nombre { get; set; }
         /// <summary>Sello de sesión del usuario (ver seguridad.tbUsuarios.Usu_SelloSesion).</summary>
         public string? Sello { get; set; }
+        /// <summary>Sesión registrada en seguridad.tbSesiones (0 si no se pudo registrar).</summary>
+        public int SesionId { get; set; }
     }
 }
