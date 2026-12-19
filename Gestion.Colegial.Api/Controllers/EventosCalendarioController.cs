@@ -21,11 +21,36 @@ namespace Gestion.Colegial.Api.Controllers
     public class EventosCalendarioController : ControllerBase
     {
         private readonly IEventosCalendarioService _service;
+        private readonly IDocenteCalendarioService _docente;
 
-        public EventosCalendarioController(IEventosCalendarioService service)
+        public EventosCalendarioController(IEventosCalendarioService service, IDocenteCalendarioService docente)
         {
             _service = service;
+            _docente = docente;
         }
+
+        // ───────── Días que se repiten (script 120) ─────────
+
+        /// <summary>Crea un día y lo repite cada semana ("semana") o cada mes ("mes") hasta una fecha. Nacen borrador. Responde { Ok, Creados, Primero } o { Ok = false, Mensaje }.</summary>
+        [HttpPost]
+        [Route("GuardarSerieAsync")]
+        [RequierePantalla("Editar calendario escolar")]
+        public async Task<IActionResult> GuardarSerie([FromBody] EventoSerieGuardarDTO obj) => Content(await _docente.SerieGuardar(obj), "application/json");
+
+        /// <summary>{ EnSerie, Total, Desde, Hasta, Publicados, Posicion } del día.</summary>
+        [HttpGet]
+        [Route("SerieInfoAsync")]
+        public async Task<IActionResult> SerieInfo(int id) => Content(await _docente.SerieInfo(id), "application/json");
+
+        [HttpPost]
+        [Route("PublicarSerieAsync")]
+        [RequierePantalla("Editar calendario escolar")]
+        public async Task<IActionResult> PublicarSerie([FromBody] EventoSerieAccionDTO obj) => Content(await _docente.SeriePublicar(obj), "application/json");
+
+        [HttpPost]
+        [Route("EliminarSerieAsync")]
+        [RequierePantalla("Editar calendario escolar")]
+        public async Task<IActionResult> EliminarSerie([FromBody] EventoSerieAccionDTO obj) => Content(await _docente.SerieEliminar(obj), "application/json");
 
         /// <summary>
         /// Días que tocan el rango (vista de mes). incluirBorradores = false para quien solo lee.

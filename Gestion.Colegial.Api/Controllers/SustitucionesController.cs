@@ -23,11 +23,33 @@ namespace Gestion.Colegial.Api.Controllers
     public class SustitucionesController : ControllerBase
     {
         private readonly ISustitucionesService _service;
+        private readonly IDocenteCalendarioService _docente;
 
-        public SustitucionesController(ISustitucionesService service)
+        public SustitucionesController(ISustitucionesService service, IDocenteCalendarioService docente)
         {
             _service = service;
+            _docente = docente;
         }
+
+        // ───────── Reporte por docente (script 121) ─────────
+
+        /// <summary>
+        /// Por docente: clases y horas que cubrió y que le cubrieron, y quién cubrió a quién, en un rango
+        /// (hasta 400 días). Sin permiso de ver todas, el servidor lo limita al docente del usuario.
+        /// </summary>
+        [HttpGet]
+        [Route("ReporteDocentesAsync")]
+        public async Task<IActionResult> ReporteDocentes(DateTime desde, DateTime hasta, int? empId) =>
+            Content(await _docente.SustitucionesReporte(desde, hasta, empId), "application/json");
+
+        /// <summary>
+        /// Total por docente suplente en el rango: [{ Emp_Id, Docente, Clases, Minutos, Horas }]. Solo las
+        /// sustituciones asignadas (las canceladas no cuentan). Pensado para que Nómina lo use después.
+        /// </summary>
+        [HttpGet]
+        [Route("HorasPorDocenteAsync")]
+        public async Task<IActionResult> HorasPorDocente(DateTime desde, DateTime hasta, int? empId) =>
+            Content(await _docente.SustitucionesHorasPorDocente(desde, hasta, empId), "application/json");
 
         /// <summary>Lista vacía en vez de "" cuando la lectura falla (el ADM espera un arreglo).</summary>
         private static object Lista(Answer answer) => answer.Access || answer.Data is string ? Array.Empty<object>() : answer.Data;

@@ -1,5 +1,6 @@
 using Gestion.Colegial.Business.Interfaces;
 using Gestion.Colegial.Entities;
+using Gestion.Colegial.Entities.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 using Gestion.Colegial.Api.Seguridad;
@@ -8,11 +9,38 @@ namespace Gestion.Colegial.Api.Controllers
 {
     [ApiController]
     [Route("api/v1/[controller]")]
-    [DatoDelServidor(DatoUsuario.Usuario, "UsuarioRegistra", "UsuarioModifica")]
+    [DatoDelServidor(DatoUsuario.Usuario, "UsuarioRegistra", "UsuarioModifica", "Usuario")]
+    [AlcanceEmpleado("Ver todos los planes de clases", "empId")]
     public class PlanClasesController : ControllerBase
     {
         private readonly IPlanClasesService _service;
-        public PlanClasesController(IPlanClasesService service) { _service = service; }
+        private readonly IDocenteCalendarioService _docente;
+        public PlanClasesController(IPlanClasesService service, IDocenteCalendarioService docente) { _service = service; _docente = docente; }
+
+        // ───────── Plan por grupo y copiar (script 120) ─────────
+
+        /// <summary>Grupos (materia + sección) del docente en un año: { Anio, Anios[], Grupos[] }.</summary>
+        [HttpGet("GruposAsync")]
+        public async Task<IActionResult> Grupos(int? empId, int? anio) => Content(await _docente.PlanGrupos(empId, anio), "application/json");
+
+        /// <summary>Crea (Pla_Id = 0) o cambia una semana del plan; el docente solo en sus grupos.</summary>
+        [HttpPost("GuardarAsync")]
+        public async Task<IActionResult> Guardar([FromBody] PlanGuardarDTO obj) => Content(await _docente.PlanGuardar(obj), "application/json");
+
+        [HttpPost("QuitarAsync")]
+        public async Task<IActionResult> Quitar([FromBody] PlanQuitarDTO obj) => Content(await _docente.PlanQuitar(obj), "application/json");
+
+        /// <summary>{ Grupo, Planes[] } de todo el grupo del horario (todas sus filas de horario).</summary>
+        [HttpGet("GrupoAsync")]
+        public async Task<IActionResult> Grupo(int horId, int? empId) => Content(await _docente.PlanGrupo(horId, empId), "application/json");
+
+        /// <summary>Grupos de la misma materia a donde se puede copiar el plan.</summary>
+        [HttpGet("DestinosAsync")]
+        public async Task<IActionResult> Destinos(int horId, int? empId) => Content(await _docente.PlanDestinos(horId, empId), "application/json");
+
+        /// <summary>Confirmar = false: vista previa por destino; true: copia. Responde { Ok, Copiadas, Omitidas, Reemplazadas }.</summary>
+        [HttpPost("CopiarAsync")]
+        public async Task<IActionResult> Copiar([FromBody] PlanCopiarDTO obj) => Content(await _docente.PlanCopiar(obj), "application/json");
 
         [HttpGet("ListAsync")]
         public async Task<IActionResult> List(int Hor_Id)
