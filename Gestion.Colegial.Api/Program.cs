@@ -145,6 +145,7 @@ builder.Services.AddScoped<IDashboardCajeroRepository, DashboardCajeroRepository
 builder.Services.AddScoped<IDashboardFinancieroRepository, DashboardFinancieroRepository>();
 builder.Services.AddScoped<IDashboardConsultaRepository, DashboardConsultaRepository>();
 builder.Services.AddScoped<IEmpleadosAntiguedadRepository, EmpleadosAntiguedadRepository>();
+builder.Services.AddScoped<RrhhRepository>();
 builder.Services.AddScoped<IAlumnosEnRiesgoRepository, AlumnosEnRiesgoRepository>();
 builder.Services.AddScoped<IPromediosAlumnosRepository, PromediosAlumnosRepository>();
 builder.Services.AddScoped<IAgingCuentasRepository, AgingCuentasRepository>();
