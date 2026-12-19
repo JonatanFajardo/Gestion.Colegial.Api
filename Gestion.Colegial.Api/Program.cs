@@ -214,6 +214,7 @@ builder.Services.AddScoped<ICentroReportesRepository, CentroReportesRepository>(
 builder.Services.AddScoped<IDocumentosEmitidosRepository, DocumentosEmitidosRepository>();
 builder.Services.AddScoped<IEscalaNotaRepository, EscalaNotaRepository>();
 builder.Services.AddScoped<IFichasSaludRepository, FichasSaludRepository>();
+builder.Services.AddScoped<IEstudiantesRepository, EstudiantesRepository>();
 builder.Services.AddScoped<IAspirantesRepository, AspirantesRepository>();
 builder.Services.AddScoped<IAnioConexionRepository, AnioConexionRepository>();
 builder.Services.AddScoped<IPlanesApoyoRepository, PlanesApoyoRepository>();
