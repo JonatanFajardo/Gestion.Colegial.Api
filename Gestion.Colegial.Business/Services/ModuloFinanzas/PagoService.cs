@@ -310,7 +310,8 @@ namespace Gestion.Colegial.Business.Services.ModuloFinanzas
                             NombreCompletoUsuarioRegistra = result.NombreCompletoUsuarioRegistra, EsAnulado = result.EsAnulado,
                             MotivoAnulacion = result.MotivoAnulacion ?? string.Empty, FechaAnulacion = result.FechaAnulacion,
                             SaldoPendiente = result.SaldoPendiente, ColegioNombre = result.ColegioNombre ?? string.Empty,
-                            ColegioTelefono = result.ColegioTelefono ?? string.Empty, ColegioDireccion = result.ColegioDireccion ?? string.Empty
+                            ColegioTelefono = result.ColegioTelefono ?? string.Empty, ColegioDireccion = result.ColegioDireccion ?? string.Empty,
+                            Excedente = result.Excedente
                         };
                         if (!string.IsNullOrWhiteSpace(result.Lineas))
                             dto.Lineas = System.Text.Json.JsonSerializer.Deserialize<List<ReciboLineaDto>>(result.Lineas,
