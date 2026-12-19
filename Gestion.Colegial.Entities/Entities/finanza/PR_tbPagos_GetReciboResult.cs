@@ -23,4 +23,5 @@ public class PR_tbPagos_GetReciboResult
     public string? ColegioTelefono { get; set; }
     public string? ColegioDireccion { get; set; }
     public string? Lineas { get; set; }
+    public decimal Excedente { get; set; }
 }

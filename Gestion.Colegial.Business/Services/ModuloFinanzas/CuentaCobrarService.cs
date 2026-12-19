@@ -300,13 +300,11 @@ namespace Gestion.Colegial.Business.Services.ModuloFinanzas
 
         public async Task<Answer> GenerarMensualidad(object request)
         {
-            dynamic req = request;
-            byte mes = req.mes;
-            short anio = req.anio;
-            int usuarioId = req.usuarioId;
-            int? conceptoMensualidadId = req.conceptoMensualidadId;
+            if (request is not Gestion.Colegial.Entities.DTOs.finansas.GenerarMensualidadRequestDto req)
+                return new Answer { Access = true, Message = "No llegaron datos para generar las mensualidades.", Data = null };
 
-            Answer answer = await _repository.GenerarMensualidad(mes, anio, usuarioId, conceptoMensualidadId);
+            Answer answer = await _repository.GenerarMensualidad(req.Mes, req.Anio, req.UsuarioId, req.ConceptoMensualidadId,
+                                                                 req.FechaVencimiento, req.Comentario);
             try
             {
                 if (answer.Access)

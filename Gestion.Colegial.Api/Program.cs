@@ -243,6 +243,7 @@ builder.Services.AddScoped<IEstadoPagoRepository, EstadoPagoRepository>();
 builder.Services.AddScoped<ICuentaCobrarRepository, CuentaCobrarRepository>();
 builder.Services.AddScoped<IPagoRepository, PagoRepository>();
 builder.Services.AddScoped<ICajaCorreccionesRepository, CajaCorreccionesRepository>();
+builder.Services.AddScoped<ICajaCobrosRepository, CajaCobrosRepository>();
 //builder.Services.AddScoped<IReporteFinancieroRepository, ReporteFinancieroRepository>();
 // Gastos, depósitos al banco y presupuesto
 builder.Services.AddScoped<IEgresosRepository, EgresosRepository>();
@@ -386,6 +387,7 @@ builder.Services.AddScoped<IEstadoPagoService, EstadoPagoService>();
 builder.Services.AddScoped<ICuentaCobrarService, CuentaCobrarService>();
 builder.Services.AddScoped<IPagoService, PagoService>();
 builder.Services.AddScoped<ICajaCorreccionesService, CajaCorreccionesService>();
+builder.Services.AddScoped<ICajaCobrosService, CajaCobrosService>();
 // Elementos fijos del horario
 builder.Services.AddScoped<IHorarioElementosService, HorarioElementosService>();
 //builder.Services.AddScoped<IReporteFinancieroService, ReporteFinancieroService>();

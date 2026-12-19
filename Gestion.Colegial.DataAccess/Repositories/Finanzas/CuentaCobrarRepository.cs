@@ -169,7 +169,7 @@ namespace Gestion.Colegial.DataAccess.Repositories.Finanzas
             return answer;
         }
 
-        public async Task<Answer> GenerarMensualidad(byte mes, short anio, int usuarioId, int? conceptoMensualidadId = null)
+        public async Task<Answer> GenerarMensualidad(byte mes, short anio, int usuarioId, int? conceptoMensualidadId = null, DateTime? fechaVencimiento = null, string? comentario = null)
         {
             const string sql = "finanza.PR_GenerarMensualidad";
             SqlParameter[] sqlParameters = {
@@ -177,6 +177,8 @@ namespace Gestion.Colegial.DataAccess.Repositories.Finanzas
                 new SqlParameter(){ParameterName= "@Anio", DbType = DbType.Int16, Value = anio },
                 new SqlParameter(){ParameterName= "@Usu_Id", DbType = DbType.Int32, Value = usuarioId },
                 new SqlParameter(){ParameterName= "@ConceptoMensualidadId", DbType = DbType.Int32, Value = (object)conceptoMensualidadId ?? DBNull.Value },
+                new SqlParameter(){ParameterName= "@FechaVencimiento", DbType = DbType.Date, Value = fechaVencimiento.HasValue ? fechaVencimiento.Value.Date : DBNull.Value },
+                new SqlParameter(){ParameterName= "@Comentario", DbType = DbType.String, Value = string.IsNullOrWhiteSpace(comentario) ? DBNull.Value : comentario.Trim() },
             };
             Answer answer = await Read<PR_GenerarMensualidadResult>(sql, sqlParameters);
             return answer;

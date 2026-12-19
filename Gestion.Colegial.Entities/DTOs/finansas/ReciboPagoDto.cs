@@ -31,6 +31,8 @@ namespace Gestion.Colegial.Entities.DTOs.finansas
         public string ColegioNombre { get; set; } = string.Empty;
         public string ColegioTelefono { get; set; } = string.Empty;
         public string ColegioDireccion { get; set; } = string.Empty;
+        /// <summary>Lo que sobró del pago y pasó a saldo a favor.</summary>
+        public decimal Excedente { get; set; }
         public List<ReciboLineaDto> Lineas { get; set; } = new();
     }
 }
