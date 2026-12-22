@@ -27,7 +27,7 @@ BEGIN
         ContactoNombre NVARCHAR(150) COLLATE DATABASE_DEFAULT, ContactoParentesco NVARCHAR(60) COLLATE DATABASE_DEFAULT, ContactoTelefono NVARCHAR(40) COLLATE DATABASE_DEFAULT,
         FechaNac DATE NULL, FechaIng DATE NULL, Salario DECIMAL(12,2) NULL, CarId INT NULL, TitId INT NULL, ContratoNorm VARCHAR(30) COLLATE DATABASE_DEFAULT NULL
     );
-    CREATE TABLE #e (Id INT IDENTITY(1,1), Fila INT, Campo NVARCHAR(40) COLLATE DATABASE_DEFAULT, Mensaje NVARCHAR(300) COLLATE DATABASE_DEFAULT);
+    CREATE TABLE #e (Id INT IDENTITY(1,1), Fila INT, Campo NVARCHAR(40) COLLATE DATABASE_DEFAULT, Mensaje NVARCHAR(1000) COLLATE DATABASE_DEFAULT);
 
     INSERT INTO #f (Fila, Codigo, Identidad, PrimerNombre, SegundoNombre, ApellidoPaterno, ApellidoMaterno, FechaNacTxt, Sexo,
                     Correo, Telefono, Direccion, Cargo, Titulo, FechaIngTxt, TipoContrato, SalarioTxt,
@@ -168,7 +168,7 @@ BEGIN
         DniAlumno NVARCHAR(60) COLLATE DATABASE_DEFAULT, Parentesco NVARCHAR(60) COLLATE DATABASE_DEFAULT,
         FechaNac DATE NULL, AluId INT NULL, ParId INT NULL
     );
-    CREATE TABLE #e (Id INT IDENTITY(1,1), Fila INT, Campo NVARCHAR(40) COLLATE DATABASE_DEFAULT, Mensaje NVARCHAR(300) COLLATE DATABASE_DEFAULT);
+    CREATE TABLE #e (Id INT IDENTITY(1,1), Fila INT, Campo NVARCHAR(40) COLLATE DATABASE_DEFAULT, Mensaje NVARCHAR(1000) COLLATE DATABASE_DEFAULT);
 
     INSERT INTO #f (Fila, Identidad, PrimerNombre, SegundoNombre, ApellidoPaterno, ApellidoMaterno, FechaNacTxt, Sexo,
                     Correo, Telefono, Direccion, Ocupacion, DniAlumno, Parentesco)
