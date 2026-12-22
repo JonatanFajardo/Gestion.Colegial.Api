@@ -64,18 +64,18 @@ namespace Gestion.Colegial.Api.Controllers
         /// </summary>
         [HttpGet("EstadoSesion")]
         [DatoDelServidor(DatoUsuario.Usuario, "value")]
-        public async Task<IActionResult> EstadoSesion(int value)
+        public async Task<IActionResult> EstadoSesion(int value, int? sesId = null)
         {
-            var respuesta = await _usuarioService.EstadoSesionAsync(value);
+            var respuesta = await _usuarioService.EstadoSesionAsync(value, sesId);
             if (respuesta.Access)
             {
                 return StatusCode(500, new { Message = "No se pudo consultar la sesión." });
             }
             if (respuesta.Data is not Gestion.Colegial.Entities.Entities.PR_tbUsuarios_EstadoSesionResult estado)
             {
-                return Ok(new { Habilitado = 0, Sello = (string?)null });
+                return Ok(new { Habilitado = 0, Sello = (string?)null, SesionActiva = 0 });
             }
-            return Ok(new { Habilitado = estado.Habilitado, estado.Sello });
+            return Ok(new { Habilitado = estado.Habilitado, estado.Sello, estado.SesionActiva });
         }
 
         /// <summary>Cambio de la propia contraseña (el Usu_Id lo pone la API con el usuario firmado).</summary>

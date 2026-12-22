@@ -119,6 +119,9 @@ namespace Gestion.Colegial.Entities.Entities
         public int? CreditosGanados { get; set; }
         public string? Motivo { get; set; }
         public string? Faltante { get; set; }
+        /// <summary>Quién eximió el requisito y cuándo (solo en el avance del alumno; script 121).</summary>
+        public string? EximidoPor { get; set; }
+        public DateTime? EximidoFecha { get; set; }
     }
 
     /// <summary>Horas registradas de un alumno.</summary>

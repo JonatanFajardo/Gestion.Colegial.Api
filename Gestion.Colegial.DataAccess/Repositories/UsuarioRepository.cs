@@ -88,9 +88,9 @@ namespace Gestion.Colegial.DataAccess.Repositories
         }
 
         /// <summary>Si la cuenta sigue habilitada y su sello de sesión actual.</summary>
-        public async Task<Answer> EstadoSesionAsync(int usuId)
+        public async Task<Answer> EstadoSesionAsync(int usuId, int? sesId = null)
         {
-            SqlParameter[] sqlParameters = { Entero("@Usu_Id", usuId) };
+            SqlParameter[] sqlParameters = { Entero("@Usu_Id", usuId), Entero("@Ses_Id", sesId) };
             return await Search<PR_tbUsuarios_EstadoSesionResult>("seguridad.PR_tbUsuarios_EstadoSesion", sqlParameters);
         }
 

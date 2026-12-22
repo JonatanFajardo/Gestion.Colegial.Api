@@ -1,4 +1,5 @@
 using Gestion.Colegial.Business.Interfaces;
+using Gestion.Colegial.DataAccess.Repositories;
 using Gestion.Colegial.Entities;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
@@ -12,10 +13,20 @@ namespace Gestion.Colegial.Api.Controllers
     public class NotificacionesController : ControllerBase
     {
         private readonly INotificacionService _service;
+        private readonly ICuentasRepository _cuentas;
 
-        public NotificacionesController(INotificacionService service)
+        public NotificacionesController(INotificacionService service, ICuentasRepository cuentas)
         {
             _service = service;
+            _cuentas = cuentas;
+        }
+
+        /// <summary>Marca como leídas todas las notificaciones del usuario firmado (script 111).</summary>
+        [HttpPut("MarcarTodasAsync")]
+        public async Task<IActionResult> MarcarTodas(int usuId)
+        {
+            Answer a = await _cuentas.NotificacionesMarcarTodas(usuId);
+            return Ok(new { Ok = !a.Access, Filas = (a.Data as Gestion.Colegial.Entities.Entities.PR_FilasResult)?.Filas ?? 0 });
         }
 
         [HttpGet("ListAsync")]

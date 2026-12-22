@@ -11,8 +11,8 @@ namespace Gestion.Colegial.Entities.DTOs.finansas
         public int FormaPagoId { get; set; }
         public decimal MontoTotal { get; set; }
         public DateTime FechaPago { get; set; }
-        public string NumeroReferencia { get; set; } = string.Empty;
-        public string Observaciones { get; set; } = string.Empty;
+        public string? NumeroReferencia { get; set; }
+        public string? Observaciones { get; set; }
         public int UsuarioId { get; set; }
         public bool EsEliminado { get; set; }
         public int UsuarioRegistraId { get; set; }
@@ -23,5 +23,9 @@ namespace Gestion.Colegial.Entities.DTOs.finansas
         /// <summary>Cargos (tbCuentasCobrar) que cubre el pago. Opcional: sin cargos solo se registra el pago.
         /// Con cargos, el pago los cubre del más viejo al más nuevo y lo que sobra va a saldo a favor.</summary>
         public List<int>? CuentasCobrarIds { get; set; }
+
+        /// <summary>Abono libre: el pago se reparte solo entre todos los cargos pendientes del alumno
+        /// (del más viejo al más nuevo) y lo que sobra queda como saldo a favor.</summary>
+        public bool RepartoAutomatico { get; set; }
     }
 }

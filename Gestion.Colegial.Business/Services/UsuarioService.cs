@@ -2,6 +2,7 @@ using Gestion.Colegial.Business.Extensions;
 using Gestion.Colegial.Business.Interfaces;
 using Gestion.Colegial.Business.Seguridad;
 using Gestion.Colegial.DataAccess.Interfaces;
+using Gestion.Colegial.DataAccess.Repositories;
 using Gestion.Colegial.Entities;
 using Gestion.Colegial.Entities.DTOs;
 using Gestion.Colegial.Entities.Entities;
@@ -21,11 +22,21 @@ namespace Gestion.Colegial.Business.Services
     {
         private readonly IUsuarioRepository _usuarioRepository;
         private readonly IConfiguration _configuration;
+        private readonly ICuentasRepository _cuentas;
 
-        public UsuarioService(IUsuarioRepository usuarioRepository, IConfiguration configuration)
+        public UsuarioService(IUsuarioRepository usuarioRepository, IConfiguration configuration, ICuentasRepository cuentas)
         {
             _usuarioRepository = usuarioRepository;
             _configuration = configuration;
+            _cuentas = cuentas;
+        }
+
+        public const string MensajeBloqueada = "Su cuenta está bloqueada o inactiva. Comuníquese con el administrador del colegio.";
+
+        /// <summary>Deja el intento en la lista de accesos (nunca la contraseña). Un error aquí no impide el inicio de sesión.</summary>
+        private async Task RegistrarAcceso(string usuario, int? usuId, string? ip, string resultado, string? motivo, string? navegador)
+        {
+            try { await _cuentas.AccesoRegistrar(usuario, usuId, ip, resultado, motivo, navegador); } catch { }
         }
 
         public const string MensajeIncorrecto = "Usuario o contraseña incorrectos.";
@@ -53,6 +64,7 @@ namespace Gestion.Colegial.Business.Services
                 }
                 if (reserva.Permitido != 1)
                 {
+                    await RegistrarAcceso(usuario, null, userIp, "Bloqueado", "Demasiados intentos", loginRequest.UserAgent);
                     return Rechazo(response, MensajeBloqueo(reserva.Segundos));
                 }
 
@@ -65,6 +77,10 @@ namespace Gestion.Colegial.Business.Services
                         : !verificacion.Correcta ? "Contraseña incorrecta"
                         : "Cuenta inactiva, suspendida o eliminada";
                     await RegistrarFallo(datos?.Usu_Id, userIp, motivo, reserva);
+                    bool cuentaCerrada = datos != null && verificacion.Correcta && datos.Habilitado != 1;
+                    await RegistrarAcceso(usuario, datos?.Usu_Id, userIp, cuentaCerrada ? "Bloqueado" : "Fallido", motivo, loginRequest.UserAgent);
+                    // La contraseña es correcta: ya se sabe que la cuenta es de esa persona, se le dice por qué no entra.
+                    if (cuentaCerrada && reserva.Segundos <= 0) return Rechazo(response, MensajeBloqueada);
                     return Rechazo(response, reserva.Segundos > 0 ? MensajeBloqueo(reserva.Segundos) : MensajeIncorrecto);
                 }
 
@@ -92,6 +108,10 @@ namespace Gestion.Colegial.Business.Services
 
                 // Registrar login
                 await _usuarioRepository.LoginInAsync(userData.Usu_Id, userIp);
+
+                // Sesión (para la lista de sesiones activas), último acceso y registro de acceso exitoso.
+                int sesionId = 0;
+                try { sesionId = ((await _cuentas.SesionAbrir(userData.Usu_Id, userIp, loginRequest.UserAgent)).Data as IdNuevoResult)?.Ses_Id ?? 0; } catch { }
 
                 // Obtener pantallas/permisos del rol
                 var pantallasResult = await _usuarioRepository.GetPantallasByRolAsync(userData.Rol_Id);
@@ -122,7 +142,8 @@ namespace Gestion.Colegial.Business.Services
                         Emp_Id = userData.Emp_Id,
                         Rol_Id = userData.Rol_Id,
                         Rol_Nombre = userData.Rol_Nombre,
-                        Sello = datos.Usu_SelloSesion
+                        Sello = datos.Usu_SelloSesion,
+                        SesionId = sesionId
                     },
                     Pantallas = pantallas
                 };
@@ -304,9 +325,9 @@ namespace Gestion.Colegial.Business.Services
         }
 
         /// <summary>Estado de la sesión del usuario: Data = PR_tbUsuarios_EstadoSesionResult (null si la cuenta no existe).</summary>
-        public async Task<Answer> EstadoSesionAsync(int usuId)
+        public async Task<Answer> EstadoSesionAsync(int usuId, int? sesId = null)
         {
-            Answer a = await _usuarioRepository.EstadoSesionAsync(usuId);
+            Answer a = await _usuarioRepository.EstadoSesionAsync(usuId, sesId);
             if (a.Access && a.Data is string) Logs.Error(a); // error real; "sin fila" deja Data en null
             return a;
         }

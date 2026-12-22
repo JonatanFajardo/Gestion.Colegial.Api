@@ -12,5 +12,6 @@ namespace Gestion.Colegial.Entities.Entities
         public int? AlumnosConPagos { get; set; }
         public int? AlumnosMorosos { get; set; }
         public int? CuentasActivas { get; set; }
+        public decimal? OtrosIngresosMes { get; set; }
     }
 }

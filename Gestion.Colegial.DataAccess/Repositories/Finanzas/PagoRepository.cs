@@ -103,6 +103,7 @@ namespace Gestion.Colegial.DataAccess.Repositories.Finanzas
                 new SqlParameter(){ParameterName= "@Pag_Observaciones", DbType = DbType.String, Value = string.IsNullOrWhiteSpace(dto.Observaciones) ? DBNull.Value : dto.Observaciones.Trim() },
                 new SqlParameter(){ParameterName= "@Usu_Id", DbType = DbType.Int32, Value = dto.UsuarioId },
                 new SqlParameter(){ParameterName= "@Cargos", DbType = DbType.String, Value = (object?)cargos ?? DBNull.Value },
+                new SqlParameter(){ParameterName= "@RepartoAutomatico", DbType = DbType.Boolean, Value = dto.RepartoAutomatico },
             };
             return await Search<PR_tbPagos_RegistrarResult>(sql, sqlParameters);
         }

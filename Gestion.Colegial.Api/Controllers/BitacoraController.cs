@@ -1,4 +1,5 @@
 using Gestion.Colegial.Business.Interfaces;
+using Gestion.Colegial.DataAccess.Repositories;
 using Gestion.Colegial.Entities;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
@@ -11,7 +12,8 @@ namespace Gestion.Colegial.Api.Controllers
     public class BitacoraController : ControllerBase
     {
         private readonly IBitacoraService _service;
-        public BitacoraController(IBitacoraService service) { _service = service; }
+        private readonly ICuentasRepository _cuentas;
+        public BitacoraController(IBitacoraService service, ICuentasRepository cuentas) { _service = service; _cuentas = cuentas; }
 
         [HttpGet("ListAsync")]
         public async Task<IActionResult> List(int? Usu_Id, string Bit_Tabla, int? Top)
@@ -19,6 +21,18 @@ namespace Gestion.Colegial.Api.Controllers
             Answer answer = await _service.List(Usu_Id, Bit_Tabla, Top);
             return Ok(answer.Data);
         }
+
+        /// <summary>Bitácora con filtros: rango de fechas, usuario y acción (script 111).</summary>
+        [HttpGet("BuscarAsync")]
+        [RequierePantalla("Bitácora de actividad")]
+        public async Task<IActionResult> Buscar(DateTime? desde, DateTime? hasta, int? usuId, string? accion, int? top)
+        {
+            return Ok((await _cuentas.BitacoraBuscar(desde, hasta, usuId, string.IsNullOrWhiteSpace(accion) ? null : accion.Trim(), Math.Clamp(top ?? 1000, 1, 5000))).Lista());
+        }
+
+        [HttpGet("AccionesAsync")]
+        [RequierePantalla("Bitácora de actividad")]
+        public async Task<IActionResult> Acciones() => Ok((await _cuentas.BitacoraAcciones()).Lista());
 
         [HttpPost("CreateAsync")]
         [DatoDelServidor(DatoUsuario.Usuario, "Usu_Id")]
