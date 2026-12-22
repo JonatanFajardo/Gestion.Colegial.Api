@@ -53,7 +53,7 @@ namespace Gestion.Colegial.Api.Controllers
         [HttpPost]
         [Route("EmitirAsync")]
         [DatoDelServidor(DatoUsuario.Usuario, "Doc_UsuarioEmite")]
-        [RequierePantalla("Emitir constancias")]
+        [RequierePantalla("Emitir constancias|Emitir boletines en lote")]
         public async Task<IActionResult> Emitir([FromBody] DocumentoEmitirDTO obj)
         {
             Answer answer = await _service.Emitir(obj);
