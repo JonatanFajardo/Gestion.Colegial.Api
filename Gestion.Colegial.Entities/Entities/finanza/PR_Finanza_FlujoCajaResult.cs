@@ -7,5 +7,7 @@ namespace Gestion.Colegial.Entities.Entities
         public decimal TotalIngresos { get; set; }
         public decimal TotalPendiente { get; set; }
         public decimal SaldoNeto { get; set; }
+        /// <summary>De TotalIngresos, lo que no es cobranza (script 122).</summary>
+        public decimal OtrosIngresos { get; set; }
     }
 }

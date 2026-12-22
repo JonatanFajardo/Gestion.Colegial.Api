@@ -204,5 +204,8 @@ namespace Gestion.Colegial.Entities.Entities
         public decimal Resultado { get; set; }
         public decimal ResultadoAcumulado { get; set; }
         public decimal? Margen { get; set; }
+        /// <summary>Ingresos = cobranza + otros ingresos (script 122).</summary>
+        public decimal IngresosCobranza { get; set; }
+        public decimal IngresosOtros { get; set; }
     }
 }
