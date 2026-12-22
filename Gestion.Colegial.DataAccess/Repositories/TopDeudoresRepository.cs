@@ -15,7 +15,7 @@ namespace Gestion.Colegial.DataAccess.Repositories
             const string sql = "finanza.PR_Finanza_TopDeudores";
             SqlParameter[] parameters =
             {
-                new SqlParameter { ParameterName = "@Top", DbType = DbType.Int32, Value = (object)Top ?? DBNull.Value },
+                new SqlParameter { ParameterName = "@Top", DbType = DbType.Int32, Value = (object)(Top ?? 10) },
                 new SqlParameter { ParameterName = "@Anio", DbType = DbType.Int32, Value = (object)Anio ?? DBNull.Value },
             };
             return await SearchAll<TopDeudoresResult>(sql, parameters);

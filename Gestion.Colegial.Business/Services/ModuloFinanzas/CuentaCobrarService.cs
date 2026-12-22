@@ -110,9 +110,11 @@ namespace Gestion.Colegial.Business.Services.ModuloFinanzas
                     return answer;
                 }
 
+                // Se devuelve el resultado del procedimiento tal cual: trae el detalle de cada cargo
+                // (concepto, montos, mes/año, estado) que la pantalla necesita y CuentaCobrarListDto no tiene.
                 if (answer.Data is IEnumerable<PR_tbCuentasCobrar_ListByAlumnoResult> resultList)
                 {
-                    answer.Data = _mapper.Map<List<CuentaCobrarListDto>>(resultList);
+                    answer.Data = resultList.ToList();
                 }
 
                 return answer;

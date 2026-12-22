@@ -11,8 +11,8 @@ namespace Gestion.Colegial.Entities.DTOs.finansas
         public int FormaPagoId { get; set; }
         public decimal MontoTotal { get; set; }
         public DateTime FechaPago { get; set; }
-        public string NumeroReferencia { get; set; } = string.Empty;
-        public string Observaciones { get; set; } = string.Empty;
+        public string? NumeroReferencia { get; set; }
+        public string? Observaciones { get; set; }
         public int UsuarioId { get; set; }
         public bool EsEliminado { get; set; }
         public int UsuarioRegistraId { get; set; }
