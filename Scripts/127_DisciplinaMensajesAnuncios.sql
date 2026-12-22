@@ -427,9 +427,9 @@ BEGIN
     END
     ELSE IF @Ent = 'Mensaje'
     BEGIN
-        -- Solo adjuntos puestos por el colegio, en una conversación de un hijo de la cuenta.
+        -- Adjuntos de una conversación de un hijo de la cuenta (del colegio o de la familia).
         IF EXISTS (SELECT 1 FROM app.tbMensajes m
-                   WHERE m.Msg_Id = @EntId AND m.EsEliminado = 0 AND m.Msg_Origen = 'colegio'
+                   WHERE m.Msg_Id = @EntId AND m.EsEliminado = 0
                      AND app.FN_Portal_PuedeVer(@Usu_Id, m.Alu_Id) = 1)
             SET @Puede = 1;
     END
@@ -451,7 +451,7 @@ BEGIN
 
     SELECT d.Adj_Id, d.Adj_EntidadId AS Msg_Id, d.Adj_Nombre, d.Adj_Tamano, d.Adj_Tipo
     FROM app.tbAdjuntos d
-    JOIN app.tbMensajes m ON m.Msg_Id = d.Adj_EntidadId AND m.EsEliminado = 0 AND m.Msg_Origen = 'colegio'
+    JOIN app.tbMensajes m ON m.Msg_Id = d.Adj_EntidadId AND m.EsEliminado = 0
                          AND (m.Msg_Id = @Raiz OR m.Msg_HiloId = @Raiz)
     WHERE d.Adj_Entidad = 'Mensaje' AND d.Adj_EsActivo = 1
     ORDER BY d.Adj_Id;
